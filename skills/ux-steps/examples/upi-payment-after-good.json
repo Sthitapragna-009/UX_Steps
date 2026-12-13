@@ -1,0 +1,97 @@
+{
+  "profile": {
+    "preset": "regulated_money",
+    "overrides": {
+      "regions": [
+        "IN"
+      ],
+      "device": "mobile"
+    }
+  },
+  "frames": [
+    {
+      "id": "home",
+      "name": "Home",
+      "actions": [
+        {
+          "label": "Pay",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Scan QR"
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "name": "Choose contact or UPI app",
+      "inputs": [
+        {
+          "label": "Amount",
+          "kind": "amount"
+        }
+      ],
+      "text": [
+        "Registered name: RAVI KUMAR"
+      ],
+      "actions": [
+        {
+          "label": "Continue",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "name": "Enter UPI PIN",
+      "text": [
+        "You're sending ₹2,000 to RAVI KUMAR",
+        "Review payment"
+      ],
+      "inputs": [
+        {
+          "label": "UPI PIN",
+          "kind": "pin"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Pay ₹2,000",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "name": "Payment successful",
+      "value_release": true,
+      "text": [
+        "₹2,000 sent"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "home",
+      "to": "pick",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "pick",
+      "to": "pin",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "pin",
+      "to": "success",
+      "navigation": "NAVIGATE",
+      "wait_seconds": 2
+    }
+  ],
+  "starts": [
+    "home"
+  ],
+  "goals": [
+    "success"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "regulated_money",
+  "overrides": {
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "frames": [
+  {
+   "id": "checkout",
+   "name": "Checkout",
+   "text": [
+    "Total \u20b912,000",
+    "BNPL by FlexiPay"
+   ],
+   "actions": [
+    {
+     "label": "Pay in 3 \u2013 one tap",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Pay with UPI"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "name": "Order placed",
+   "text": [
+    "First instalment \u20b94,000 paid"
+   ],
+   "value_release": "money"
+  }
+ ],
+ "edges": [
+  {
+   "from": "checkout",
+   "to": "done",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "checkout"
+ ],
+ "goals": [
+  "done"
+ ]
+}

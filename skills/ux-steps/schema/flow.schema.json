@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sthitapragna-009/UX_Steps/schema/flow.schema.json",
+  "title": "UX Steps flow graph",
+  "description": "Common input for the Claude skill and the Figma plugin. The plugin fills it from reactions/flowStartingPoints; the skill can fill it from screenshots, metadata or code routes (source = inferred).",
+  "type": "object",
+  "required": [
+    "profile",
+    "frames",
+    "edges",
+    "starts",
+    "goals"
+  ],
+  "properties": {
+    "source": {
+      "enum": [
+        "figma_reactions",
+        "inferred_vision",
+        "code_routes",
+        "manual"
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "description": "Preset id plus any overridden dimensions from data/profiles.json",
+      "properties": {
+        "preset": {
+          "type": "string"
+        },
+        "overrides": {
+          "type": "object"
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "occurrences_per_user_per_day": {
+              "type": "number"
+            },
+            "users": {
+              "type": "integer"
+            },
+            "working_days": {
+              "type": "integer"
+            },
+            "loaded_cost_per_hour": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "preset"
+      ]
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Figma node id or route path"
+          },
+          "name": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "text": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Meaningful visible copy. For non-English UIs add English translations here."
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "full_name, email, phone, postcode, otp, pin, amount, card_number, date, free_text_short, selection, toggle, checkbox, voice"
+                },
+                "optional": {
+                  "type": "boolean"
+                },
+                "autofill": {
+                  "type": "boolean"
+                },
+                "prefilled": {
+                  "type": "boolean"
+                },
+                "default": {
+                  "description": "Pre-selected value (true for a pre-ticked checkbox/toggle)"
+                },
+                "label_en": {
+                  "type": "string",
+                  "description": "English label for non-English UIs (field rules match English)"
+                },
+                "ai_prefilled": {
+                  "type": "boolean",
+                  "description": "Filled by AI/OCR; a review step must come before publication"
+                }
+              }
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "emphasis": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "tertiary",
+                    "destructive"
+                  ]
+                },
+                "bounds": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "label_en": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "is_overlay": {
+            "type": "boolean"
+          },
+          "value_release": {
+            "description": "\"money\" (payment out, payout, settlement, refund sent), \"publication\" (listing/content goes live) or true (both). Protected checks must come before the matching release.",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "enum": [
+                  "money",
+                  "publication"
+                ]
+              }
+            ]
+          },
+          "irreversible": {
+            "type": "boolean"
+          },
+          "merged_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "In an after-flow: ids of before-frames merged into this one"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Designed states, e.g. empty, loading, error"
+          },
+          "name_en": {
+            "type": "string",
+            "description": "English name for non-English screens"
+          },
+          "system": {
+            "type": "string",
+            "description": "Which system/app this screen belongs to (detects swivel-chair work across tools)"
+          },
+          "repeat": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many times this screen is filled in one task (e.g. 300 vehicles added one by one)"
+          },
+          "off_channel": {
+            "type": "boolean",
+            "description": "The step happens outside the product (phone call, email, store visit, human agent)"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "navigation"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "null = broken destination (defect)"
+          },
+          "trigger": {
+            "type": "string",
+            "description": "ON_CLICK, AFTER_TIMEOUT, ON_DRAG, ..."
+          },
+          "navigation": {
+            "enum": [
+              "NAVIGATE",
+              "OVERLAY",
+              "SWAP",
+              "SCROLL_TO",
+              "CHANGE_TO",
+              "BACK",
+              "CLOSE",
+              "URL",
+              "CONDITIONAL",
+              "INFERRED"
+            ]
+          },
+          "via_label": {
+            "type": "string"
+          },
+          "handoff_to": {
+            "type": "string",
+            "description": "actor id if this edge passes work to another actor"
+          },
+          "wait_seconds": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "starts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "time_to_value_event": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "entry",
+            "exit"
+          ],
+          "description": "exit = cancel, unsubscribe, close account, withdraw consent"
+        },
+        "entry_reference_steps": {
+          "type": "integer",
+          "description": "Steps the matching sign-up takes; used for cancel parity"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "accepts_new_handoff": {
+          "type": "boolean"
+        },
+        "collects_structured_fields": {
+          "type": "boolean"
+        },
+        "handoff_note": {
+          "type": "string"
+        },
+        "replacements": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Protected field label \u2192 the equal-or-stronger control that replaces it (e.g. 'OTP': 'passkey')"
+        },
+        "dismissed_locks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule",
+              "replacement"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string"
+              },
+              "replacement": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Non-REG locks dismissed by naming a replacement control"
+        }
+      }
+    }
+  }
+}

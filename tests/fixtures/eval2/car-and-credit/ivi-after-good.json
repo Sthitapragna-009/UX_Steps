@@ -1,0 +1,83 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "device": "in_vehicle",
+   "frequency": "daily"
+  }
+ },
+ "frames": [
+  {
+   "id": "home",
+   "name": "Infotainment home",
+   "text": [
+    "Vehicle speed: 60 km/h"
+   ],
+   "actions": [
+    {
+     "label": "Messages",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Navigation"
+    },
+    {
+     "label": "Media"
+    },
+    {
+     "label": "Phone"
+    }
+   ]
+  },
+  {
+   "id": "compose",
+   "name": "Message Asha (voice)",
+   "text": [
+    "Keyboard available when parked",
+    "Say your message"
+   ],
+   "inputs": [
+    {
+     "label": "Voice message",
+     "kind": "free_text_short"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Send",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Read back"
+    }
+   ],
+   "merged_from": [
+    "contacts",
+    "compose"
+   ]
+  },
+  {
+   "id": "sent",
+   "name": "Message sent"
+  }
+ ],
+ "edges": [
+  {
+   "from": "home",
+   "to": "compose",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "compose",
+   "to": "sent",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "home"
+ ],
+ "goals": [
+  "sent"
+ ]
+}

@@ -1,0 +1,123 @@
+{
+  "profile": {
+    "preset": "consumer_checkout",
+    "overrides": {
+      "regions": [
+        "EU"
+      ],
+      "business_model": "B2C"
+    }
+  },
+  "task": {
+    "type": "exit",
+    "entry_reference_steps": 2
+  },
+  "frames": [
+    {
+      "id": "account",
+      "name": "Account",
+      "actions": [
+        {
+          "label": "Manage subscription"
+        }
+      ]
+    },
+    {
+      "id": "manage",
+      "name": "Manage subscription",
+      "actions": [
+        {
+          "label": "Cancel subscription"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "name": "Before you go",
+      "text": [
+        "Special offer: 50% off for 3 months"
+      ],
+      "actions": [
+        {
+          "label": "Keep my plan",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Continue cancelling"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "name": "Tell us why",
+      "inputs": [
+        {
+          "label": "Reason for leaving",
+          "kind": "selection"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Continue"
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "name": "Confirm cancellation",
+      "is_overlay": true,
+      "text": [
+        "Are you sure you want to cancel?"
+      ],
+      "actions": [
+        {
+          "label": "Cancel subscription"
+        },
+        {
+          "label": "Go back",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "cancelled",
+      "name": "Subscription cancelled",
+      "text": [
+        "Your subscription is cancelled"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "account",
+      "to": "manage",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "manage",
+      "to": "offer",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "offer",
+      "to": "why",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "why",
+      "to": "confirm",
+      "navigation": "OVERLAY"
+    },
+    {
+      "from": "confirm",
+      "to": "cancelled",
+      "navigation": "NAVIGATE"
+    }
+  ],
+  "starts": [
+    "account"
+  ],
+  "goals": [
+    "cancelled"
+  ]
+}

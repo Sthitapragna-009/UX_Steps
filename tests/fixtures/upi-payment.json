@@ -1,0 +1,117 @@
+{
+  "profile": {
+    "preset": "regulated_money",
+    "overrides": {
+      "regions": [
+        "IN"
+      ],
+      "device": "mobile"
+    }
+  },
+  "frames": [
+    {
+      "id": "home",
+      "name": "Home",
+      "actions": [
+        {
+          "label": "Pay",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Scan QR"
+        }
+      ]
+    },
+    {
+      "id": "enter",
+      "name": "Pay to UPI ID",
+      "inputs": [
+        {
+          "label": "UPI ID",
+          "kind": "free_text_short"
+        },
+        {
+          "label": "Amount",
+          "kind": "amount"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Continue",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Review payment",
+      "text": [
+        "You're sending ₹2,000 to Ravi Kumar",
+        "Registered name: RAVI KUMAR"
+      ],
+      "actions": [
+        {
+          "label": "Pay ₹2,000",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Edit"
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "name": "Enter UPI PIN",
+      "inputs": [
+        {
+          "label": "UPI PIN",
+          "kind": "pin"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Submit",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "name": "Payment successful",
+      "value_release": true,
+      "text": [
+        "₹2,000 sent"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "home",
+      "to": "enter",
+      "navigation": "NAVIGATE",
+      "via_label": "Pay"
+    },
+    {
+      "from": "enter",
+      "to": "review",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "review",
+      "to": "pin",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "pin",
+      "to": "success",
+      "navigation": "NAVIGATE",
+      "wait_seconds": 2
+    }
+  ],
+  "starts": [
+    "home"
+  ],
+  "goals": [
+    "success"
+  ]
+}

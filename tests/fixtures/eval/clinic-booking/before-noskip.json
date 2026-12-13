@@ -1,0 +1,221 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "regions": [
+    "UK"
+   ],
+   "money_regulation": "none"
+  }
+ },
+ "frames": [
+  {
+   "id": "w1",
+   "name": "Welcome 1",
+   "text": [
+    "Book a GP in minutes"
+   ],
+   "actions": [
+    {
+     "label": "Next",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Skip"
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "name": "Welcome 2",
+   "text": [
+    "Choose your doctor"
+   ],
+   "actions": [
+    {
+     "label": "Next",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "name": "Welcome 3",
+   "text": [
+    "Get reminders"
+   ],
+   "actions": [
+    {
+     "label": "Next",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "name": "Welcome 4",
+   "text": [
+    "Get started"
+   ],
+   "actions": [
+    {
+     "label": "Get started",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "signup",
+   "name": "Sign up",
+   "inputs": [
+    {
+     "label": "Email",
+     "kind": "email"
+    },
+    {
+     "label": "Password"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Create account",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "patient",
+   "name": "Patient details",
+   "inputs": [
+    {
+     "label": "Full name",
+     "kind": "full_name"
+    },
+    {
+     "label": "Date of birth",
+     "kind": "date"
+    },
+    {
+     "label": "Phone",
+     "kind": "phone"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Continue",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "name": "Choose doctor",
+   "inputs": [
+    {
+     "label": "Doctor",
+     "kind": "selection"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Next",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "slot",
+   "name": "Choose slot",
+   "inputs": [
+    {
+     "label": "Time slot",
+     "kind": "selection"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Next",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "name": "Confirm booking",
+   "text": [
+    "Dr Shah, Tue 10:30"
+   ],
+   "actions": [
+    {
+     "label": "Confirm booking",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Change"
+    }
+   ]
+  },
+  {
+   "id": "booked",
+   "name": "Booked",
+   "text": [
+    "You're booked with Dr Shah on Tue 10:30"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "w1",
+   "to": "w2",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "w2",
+   "to": "w3",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "w3",
+   "to": "w4",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "w4",
+   "to": "signup",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "signup",
+   "to": "patient",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "patient",
+   "to": "doctor",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "doctor",
+   "to": "slot",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "slot",
+   "to": "confirm",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "confirm",
+   "to": "booked",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "w1"
+ ],
+ "goals": [
+  "booked"
+ ],
+ "time_to_value_event": "slot"
+}

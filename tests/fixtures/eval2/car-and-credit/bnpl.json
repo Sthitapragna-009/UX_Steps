@@ -1,0 +1,11 @@
+{
+  "source":"manual",
+  "profile":{"preset":"regulated_money","overrides":{"regions":["IN"]}},
+  "frames":[
+    {"id":"checkout","name":"Checkout","text":["Total ₹12,000"],"actions":[{"label":"Pay in 3","emphasis":"primary"},{"label":"Pay with UPI"}]},
+    {"id":"terms","name":"Pay in 3 – ₹4,000 today","text":["3 payments of ₹4,000","By continuing you accept the Terms (PDF)"],"inputs":[{"label":"I agree to the Terms","kind":"checkbox"}],"actions":[{"label":"Accept & pay","emphasis":"primary"},{"label":"View Terms (PDF)","emphasis":"tertiary"}]},
+    {"id":"done","name":"Order placed","text":["First instalment ₹4,000 paid"],"value_release":"money"}
+  ],
+  "edges":[{"from":"checkout","to":"terms","navigation":"NAVIGATE","via_label":"Pay in 3"},{"from":"terms","to":"done","navigation":"NAVIGATE"}],
+  "starts":["checkout"],"goals":["done"]
+}

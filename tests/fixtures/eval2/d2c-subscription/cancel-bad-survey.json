@@ -1,0 +1,108 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "business_model": "D2C",
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "task": {
+  "type": "exit",
+  "entry_reference_steps": 4
+ },
+ "frames": [
+  {
+   "id": "account",
+   "name": "Account",
+   "actions": [
+    {
+     "label": "Subscription"
+    }
+   ]
+  },
+  {
+   "id": "sub",
+   "name": "Subscription",
+   "text": [
+    "Monthly plan \u00b7 \u20b9899"
+   ],
+   "actions": [
+    {
+     "label": "Cancel subscription",
+     "emphasis": "secondary"
+    },
+    {
+     "label": "Pause delivery"
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "name": "Cancel subscription?",
+   "is_overlay": true,
+   "text": [
+    "Your AutoPay mandate will be revoked. Last delivery 18 Dec."
+   ],
+   "actions": [
+    {
+     "label": "Cancel subscription",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Keep subscription"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "name": "Help us improve",
+   "inputs": [
+    {
+     "label": "What made you leave?",
+     "kind": "selection"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Submit",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "cancelled",
+   "name": "Subscription cancelled"
+  }
+ ],
+ "edges": [
+  {
+   "from": "account",
+   "to": "sub",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "sub",
+   "to": "confirm",
+   "navigation": "OVERLAY"
+  },
+  {
+   "from": "confirm",
+   "to": "why",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "why",
+   "to": "cancelled",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "account"
+ ],
+ "goals": [
+  "cancelled"
+ ]
+}

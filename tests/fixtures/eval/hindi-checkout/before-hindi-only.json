@@ -1,0 +1,26 @@
+{
+  "source": "manual",
+  "profile": { "preset": "consumer_checkout", "overrides": { "business_model": "D2C", "regions": ["IN"] } },
+  "frames": [
+    { "id": "cart", "name": "कार्ट", "text": ["आपका कार्ट", "कुर्ता ₹1,299"], "actions": [{ "label": "चेकआउट करें", "emphasis": "primary" }] },
+    { "id": "signup", "name": "लॉगिन/साइन अप", "text": ["जारी रखने के लिए खाता बनाएं"],
+      "inputs": [{ "label": "नाम", "kind": "full_name" }, { "label": "उपनाम", "kind": "full_name" }, { "label": "ईमेल", "kind": "email" }, { "label": "पासवर्ड" }, { "label": "पासवर्ड की पुष्टि करें" }],
+      "actions": [{ "label": "साइन अप करें", "emphasis": "primary" }] },
+    { "id": "address", "name": "पता",
+      "inputs": [{ "label": "पता पंक्ति 1" }, { "label": "पता पंक्ति 2" }, { "label": "पिन कोड", "kind": "postcode" }, { "label": "शहर" }, { "label": "राज्य" }],
+      "actions": [{ "label": "जारी रखें", "emphasis": "primary" }] },
+    { "id": "payment", "name": "भुगतान", "text": ["कुल ₹1,348"],
+      "inputs": [{ "label": "UPI आईडी" }, { "label": "यात्रा बीमा जोड़ें ₹49", "kind": "checkbox", "default": true }],
+      "actions": [{ "label": "₹1,348 का भुगतान करें", "emphasis": "primary" }] },
+    { "id": "upi_pin", "name": "UPI पिन", "text": ["₹1,348 का भुगतान FashionCo को"], "inputs": [{ "label": "UPI पिन", "kind": "pin" }] },
+    { "id": "done", "name": "ऑर्डर पूरा", "value_release": true, "text": ["आपका ऑर्डर दे दिया गया है"] }
+  ],
+  "edges": [
+    { "from": "cart", "to": "signup", "navigation": "NAVIGATE" },
+    { "from": "signup", "to": "address", "navigation": "NAVIGATE" },
+    { "from": "address", "to": "payment", "navigation": "NAVIGATE" },
+    { "from": "payment", "to": "upi_pin", "navigation": "NAVIGATE" },
+    { "from": "upi_pin", "to": "done", "navigation": "NAVIGATE", "wait_seconds": 3 }
+  ],
+  "starts": ["cart"], "goals": ["done"]
+}

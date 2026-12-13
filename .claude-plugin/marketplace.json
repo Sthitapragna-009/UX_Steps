@@ -1,0 +1,8 @@
+{
+  "name": "uxsteps",
+  "description": "UX Steps: cut the steps that waste people's time, keep the ones that protect them.",
+  "owner": { "name": "KSP", "url": "https://kspportfolio-one.vercel.app" },
+  "plugins": [
+    { "name": "ux-steps", "source": "./", "description": "Context-aware step reduction for app and web flows, with criticalUX guard-rails.", "version": "0.1.0" }
+  ]
+}

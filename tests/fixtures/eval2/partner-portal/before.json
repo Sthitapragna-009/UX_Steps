@@ -1,0 +1,26 @@
+{
+  "source": "manual",
+  "profile": { "preset": "marketplace_onboarding", "overrides": { "business_model": "B2B2B", "regions": ["IN"], "device": "desktop", "customer_org_size": "enterprise", "entity_risk_tier": "multi_owner_company" } },
+  "actors": [{"id":"carrier_admin"},{"id":"shipper_ops"},{"id":"platform"}],
+  "frames": [
+    {"id":"signup","name":"Create carrier account","actor":"carrier_admin","inputs":[{"label":"Work email","kind":"email"},{"label":"Password","kind":"free_text_short"},{"label":"Company name","kind":"free_text_short"}],"actions":[{"label":"Sign up","emphasis":"primary"}]},
+    {"id":"kyb","name":"Verify your business (KYB)","actor":"carrier_admin","text":["We need these to verify your business before you can receive shipments"],"inputs":[{"label":"GSTIN","kind":"free_text_short"},{"label":"Certificate of incorporation","kind":"free_text_short"},{"label":"Director 1 ID document","kind":"free_text_short"},{"label":"Director 2 ID document","kind":"free_text_short"}],"actions":[{"label":"Submit for approval","emphasis":"primary"}]},
+    {"id":"sso","name":"Set up SSO for fleet managers","actor":"carrier_admin","text":["Single sign-on (SAML) for drivers' managers"],"inputs":[{"label":"IdP metadata URL","kind":"free_text_short"},{"label":"Entity ID","kind":"free_text_short"},{"label":"Default role","kind":"selection"}],"actions":[{"label":"Save SSO","emphasis":"primary"}]},
+    {"id":"vehicle","name":"Add vehicle (1 of 300)","actor":"carrier_admin","text":["Add each vehicle in your fleet"],"inputs":[{"label":"Registration number","kind":"free_text_short"},{"label":"Vehicle type","kind":"selection"},{"label":"Capacity (kg)","kind":"free_text_short"},{"label":"Insurance policy number","kind":"free_text_short"},{"label":"Permit expiry","kind":"date"}],"actions":[{"label":"Save and add another","emphasis":"primary"},{"label":"Done"}]},
+    {"id":"ops_review","name":"Carrier approval queue","actor":"shipper_ops","text":["Pending approval: new carrier","KYB documents and fleet list"],"actions":[{"label":"Approve","emphasis":"primary"},{"label":"Reject"}]},
+    {"id":"shipment","name":"First shipment assigned","actor":"carrier_admin","text":["Shipment #SH-1001 assigned to you"],"actions":[{"label":"Accept shipment","emphasis":"primary"}]},
+    {"id":"invoice","name":"Create invoice","actor":"carrier_admin","inputs":[{"label":"Invoice number","kind":"free_text_short"},{"label":"Shipment","kind":"selection"},{"label":"Amount","kind":"amount"},{"label":"Bank account","kind":"free_text_short"},{"label":"IFSC","kind":"free_text_short"}],"actions":[{"label":"Send invoice","emphasis":"primary"}]},
+    {"id":"payout","name":"Payout sent","actor":"platform","text":["₹48,000 paid to your bank account"],"value_release":"money"}
+  ],
+  "edges": [
+    {"from":"signup","to":"kyb","navigation":"NAVIGATE"},
+    {"from":"kyb","to":"sso","navigation":"NAVIGATE"},
+    {"from":"sso","to":"vehicle","navigation":"NAVIGATE"},
+    {"from":"vehicle","to":"vehicle","navigation":"NAVIGATE","via_label":"Save and add another"},
+    {"from":"vehicle","to":"ops_review","navigation":"NAVIGATE","handoff_to":"shipper_ops","wait_seconds":172800},
+    {"from":"ops_review","to":"shipment","navigation":"NAVIGATE","handoff_to":"carrier_admin","wait_seconds":86400},
+    {"from":"shipment","to":"invoice","navigation":"NAVIGATE"},
+    {"from":"invoice","to":"payout","navigation":"NAVIGATE","handoff_to":"platform","wait_seconds":604800}
+  ],
+  "starts":["signup"],"goals":["payout"],"time_to_value_event":"shipment"
+}

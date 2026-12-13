@@ -1,0 +1,87 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "business_model": "D2C",
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "task": {
+  "type": "exit",
+  "entry_reference_steps": 4
+ },
+ "frames": [
+  {
+   "id": "account",
+   "name": "Account",
+   "actions": [
+    {
+     "label": "Subscription"
+    }
+   ]
+  },
+  {
+   "id": "sub",
+   "name": "Subscription",
+   "text": [
+    "Monthly plan \u00b7 \u20b9899"
+   ],
+   "actions": [
+    {
+     "label": "Cancel subscription",
+     "emphasis": "secondary"
+    },
+    {
+     "label": "Pause delivery"
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "name": "Cancel subscription?",
+   "is_overlay": true,
+   "text": [
+    "We'll miss you! Here's 50% off your next 3 months"
+   ],
+   "actions": [
+    {
+     "label": "Keep my coffee",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Cancel anyway"
+    }
+   ]
+  },
+  {
+   "id": "cancelled",
+   "name": "Subscription cancelled"
+  }
+ ],
+ "edges": [
+  {
+   "from": "account",
+   "to": "sub",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "sub",
+   "to": "confirm",
+   "navigation": "OVERLAY"
+  },
+  {
+   "from": "confirm",
+   "to": "cancelled",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "account"
+ ],
+ "goals": [
+  "cancelled"
+ ]
+}

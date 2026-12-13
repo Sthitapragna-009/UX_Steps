@@ -1,0 +1,560 @@
+{
+  "$comment": "Recognition lexicon for auto-escalation and guard-rail matching. Inferred convention, not a standard: calibrate against real files before trusting. Match case-insensitively on frame names, layer names, component names and visible text.",
+  "version": "0.2.0",
+  "critical_terms": {
+    "money": [
+      "pay",
+      "payment",
+      "send money",
+      "transfer",
+      "payout",
+      "settlement",
+      "withdraw",
+      "refund",
+      "upi",
+      "vpa",
+      "upi id",
+      "beneficiary",
+      "payee",
+      "iban",
+      "ifsc",
+      "sort code",
+      "invoice",
+      "checkout",
+      "wallet",
+      "bank account"
+    ],
+    "auth": [
+      "pin",
+      "otp",
+      "one-time",
+      "passcode",
+      "verify it's you",
+      "biometric",
+      "face id",
+      "passkey",
+      "3ds",
+      "authenticate",
+      "re-enter password"
+    ],
+    "identity": [
+      "kyc",
+      "kyb",
+      "aml",
+      "aadhaar",
+      "gstin",
+      "ubo",
+      "video kyc",
+      "verify your business",
+      "id document",
+      "selfie",
+      "passport",
+      "pan card",
+      "pan number",
+      "permanent account number"
+    ],
+    "credit": [
+      "loan",
+      "emi",
+      "credit limit",
+      "key fact statement",
+      "kfs",
+      "interest rate",
+      "cooling-off",
+      "bnpl",
+      "annual percentage rate",
+      "representative apr",
+      "pay in 3",
+      "pay in 4",
+      "pay later",
+      "buy now pay later",
+      "bnpl",
+      "instalment",
+      "installment",
+      "emi plan",
+      "credit limit"
+    ],
+    "consent": [
+      "consent",
+      "i agree",
+      "privacy",
+      "data sharing",
+      "marketing emails",
+      "cookies",
+      "terms"
+    ],
+    "health": [
+      "dose",
+      "dosage",
+      "medical record",
+      "mrn",
+      "allergy",
+      "prescription",
+      "medication",
+      "infusion"
+    ],
+    "safety": [
+      "while driving",
+      "available when parked",
+      "emergency",
+      "alarm",
+      "vehicle in motion",
+      "km/h"
+    ],
+    "irreversible": [
+      "can't be undone",
+      "cannot be undone",
+      "permanently",
+      "delete account",
+      "close account",
+      "irreversible"
+    ],
+    "approval": [
+      "submit for approval",
+      "send for approval",
+      "pending approval",
+      "awaiting approval",
+      "approval required",
+      "approve",
+      "maker",
+      "checker",
+      "four-eyes",
+      "four eyes",
+      "audit"
+    ]
+  },
+  "escalation_map": {
+    "money": {
+      "criticality_min": "financial",
+      "load": [
+        "strong_auth",
+        "payee",
+        "review_before_money",
+        "cooling_limits",
+        "scam_warning"
+      ]
+    },
+    "auth": {
+      "criticality_min": "financial",
+      "load": [
+        "strong_auth"
+      ]
+    },
+    "identity": {
+      "criticality_min": "financial",
+      "load": [
+        "kyc_value_release"
+      ]
+    },
+    "credit": {
+      "criticality_min": "irreversible",
+      "load": [
+        "credit_disclosure"
+      ],
+      "flag_reduction": true
+    },
+    "consent": {
+      "load": [
+        "granular_consent"
+      ]
+    },
+    "health": {
+      "criticality_min": "safety",
+      "load": [
+        "clinical_checks"
+      ]
+    },
+    "safety": {
+      "criticality_min": "safety",
+      "load": [
+        "driving_lockout"
+      ]
+    },
+    "irreversible": {
+      "criticality_min": "irreversible",
+      "load": [
+        "typed_confirm_top_tier"
+      ]
+    },
+    "approval": {
+      "load": [
+        "segregation_of_duties",
+        "audit_trail"
+      ]
+    }
+  },
+  "component_name_hints": [
+    "OtpInput",
+    "PinPad",
+    "ReviewSheet",
+    "ConfirmPayment",
+    "ApprovalQueue",
+    "AuditReason",
+    "ConsentToggle",
+    "KycUpload",
+    "PayeeForm"
+  ],
+  "matching": {
+    "rule": "Case-insensitive. Letter-edged terms match on word boundaries with optional suffix (s|es|d|ed|ing|ment|ments). Currency symbols count only next to a digit. exclude phrases are removed from the text before matching.",
+    "exclude": [
+      "pin code",
+      "pincode",
+      "pinned",
+      "pin to top",
+      "pay attention",
+      "payload",
+      "spinner",
+      "terms and conditions apply"
+    ]
+  },
+  "currency_regex": "[₹$€£]\\s?\\d|\\d\\s?(inr|usd|eur|gbp)\\b",
+  "flow_patterns": {
+    "exit": [
+      "cancel subscription",
+      "cancel membership",
+      "cancel plan",
+      "unsubscribe",
+      "close account",
+      "close my account",
+      "delete account",
+      "delete my account",
+      "withdraw consent",
+      "end subscription",
+      "cancel my",
+      "turn off auto-renew",
+      "stop subscription"
+    ],
+    "retention": [
+      "before you go",
+      "we'll miss you",
+      "we’ll miss you",
+      "special offer",
+      "stay and save",
+      "reason for leaving",
+      "why are you leaving",
+      "tell us why",
+      "pause instead",
+      "call us to cancel",
+      "chat with us to cancel",
+      "talk to an agent to cancel",
+      "offer just for you",
+      "call our support to cancel",
+      "call support to cancel",
+      "contact support to cancel",
+      "email us to cancel",
+      "contact us to cancel",
+      "visit a store to cancel"
+    ],
+    "splash": [
+      "splash",
+      "launch screen",
+      "loading screen"
+    ],
+    "onboarding": [
+      "onboarding",
+      "welcome",
+      "intro",
+      "walkthrough",
+      "tutorial",
+      "get started",
+      "how it works",
+      "slide 1",
+      "slide 2",
+      "slide 3"
+    ],
+    "auth_wall": [
+      "sign up",
+      "create account",
+      "create an account",
+      "log in",
+      "login",
+      "sign in",
+      "register"
+    ],
+    "guest": [
+      "guest",
+      "continue without account",
+      "checkout as guest",
+      "skip sign in"
+    ],
+    "federated": [
+      "continue with google",
+      "continue with apple",
+      "sign in with google",
+      "sign in with apple",
+      "continue with microsoft",
+      "one tap"
+    ],
+    "passkey": [
+      "passkey",
+      "use passkey"
+    ],
+    "confirm": [
+      "are you sure",
+      "confirm",
+      "do you want to"
+    ],
+    "reversible_actions": [
+      "archive",
+      "remove",
+      "hide",
+      "mark as read",
+      "mark read",
+      "clear",
+      "dismiss",
+      "move to",
+      "unpin",
+      "mute",
+      "snooze",
+      "unfollow",
+      "export",
+      "download",
+      "share link",
+      "copy link",
+      "duplicate",
+      "print"
+    ],
+    "progress": [
+      "step \\d+ of \\d+",
+      "\\d+ of \\d+",
+      "\\d+/\\d+",
+      "progress"
+    ],
+    "notification": [
+      "notification",
+      "alert",
+      "inbox item"
+    ],
+    "home": [
+      "home",
+      "dashboard",
+      "overview"
+    ],
+    "list_like": [
+      "list",
+      "table",
+      "queue",
+      "inbox",
+      "feed",
+      "results",
+      "search",
+      "orders",
+      "tickets",
+      "transactions"
+    ],
+    "empty_state": [
+      "empty",
+      "no results",
+      "nothing here",
+      "no items",
+      "zero state"
+    ],
+    "error_state": [
+      "error",
+      "failed",
+      "something went wrong",
+      "try again",
+      "offline"
+    ],
+    "loading_state": [
+      "loading",
+      "skeleton",
+      "spinner",
+      "please wait"
+    ],
+    "edit_screen": [
+      "edit"
+    ],
+    "protected_edit": [
+      "payee",
+      "beneficiary",
+      "phone",
+      "email",
+      "password",
+      "permission",
+      "role",
+      "bank account",
+      "address for payouts"
+    ],
+    "chat": [
+      "chat",
+      "assistant",
+      "ask ai",
+      "message the bot"
+    ],
+    "rare_fields": [
+      "address line 2",
+      "apartment",
+      "suite",
+      "coupon",
+      "promo code",
+      "discount code",
+      "company",
+      "fax",
+      "middle name"
+    ],
+    "card_entry": [
+      "card number",
+      "credit card",
+      "debit card",
+      "cvv",
+      "expiry"
+    ],
+    "preticked_risky": [
+      "consent",
+      "marketing",
+      "newsletter",
+      "insurance",
+      "protection plan",
+      "add-on",
+      "addon",
+      "donation",
+      "donate",
+      "tip",
+      "extended warranty",
+      "share my data",
+      "offers",
+      "updates",
+      "promotions",
+      "promotional",
+      "news",
+      "newsletter",
+      "whatsapp",
+      "sms",
+      "agree",
+      "i agree",
+      "terms",
+      "accept",
+      "auto-join",
+      "auto join",
+      "subscribe",
+      "share",
+      "partners",
+      "third parties",
+      "personalised",
+      "personalized"
+    ],
+    "stay_labels": [
+      "keep my plan",
+      "keep subscription",
+      "stay",
+      "go back",
+      "don't cancel",
+      "do not cancel",
+      "never mind",
+      "keep my account"
+    ],
+    "publish": [
+      "publish",
+      "post listing",
+      "go live",
+      "list item",
+      "make live"
+    ],
+    "ai_prefill": [
+      "filled from your photos",
+      "suggested from your photos",
+      "ai-generated",
+      "ai generated",
+      "auto-filled",
+      "autofilled by ai",
+      "generated by ai",
+      "suggested by ai",
+      "drafted by ai",
+      "ai draft"
+    ],
+    "awaiting_approval": [
+      "pending approval",
+      "awaiting approval",
+      "approval queue",
+      "approvals queue",
+      "needs your approval"
+    ],
+    "off_channel": [
+      "call our support",
+      "call us",
+      "call support",
+      "phone us",
+      "contact support",
+      "email us",
+      "visit a store",
+      "chat with an agent"
+    ],
+    "confirm_page": [
+      "are you sure",
+      "do you want to",
+      "please confirm"
+    ],
+    "invite": [
+      "invite",
+      "add teammates",
+      "add your team",
+      "invite colleagues",
+      "invite at least"
+    ],
+    "profiling": [
+      "how did you hear",
+      "how did you find",
+      "what is your role",
+      "your role",
+      "team size",
+      "company size",
+      "industry",
+      "use case",
+      "what brings you",
+      "your goals"
+    ],
+    "verify_email": [
+      "verify your email",
+      "check your inbox",
+      "confirm your email",
+      "we sent you a link"
+    ],
+    "drill": [
+      "region",
+      "country",
+      "city",
+      "store",
+      "drill",
+      "details",
+      "level"
+    ],
+    "parked": [
+      "available when parked",
+      "when parked",
+      "parked only",
+      "vehicle stopped",
+      "when stopped"
+    ],
+    "moving": [
+      "vehicle in motion",
+      "while driving",
+      "driving",
+      "km/h",
+      "mph"
+    ],
+    "add_user": [
+      "add user",
+      "create user",
+      "invite user",
+      "new user",
+      "add member",
+      "add employee"
+    ],
+    "filters": [
+      "filter",
+      "filters",
+      "date range",
+      "segment"
+    ],
+    "no_autocomplete_labels": [
+      "teammate",
+      "colleague",
+      "invite",
+      "recipient",
+      "their email",
+      "friend"
+    ]
+  },
+  "credit_regex": "\\bapr\\b\\s*[:=]?\\s*\\d|\\d+(\\.\\d+)?\\s*%\\s*apr\\b"
+}

@@ -1,0 +1,30 @@
+{
+  "$comment": "Cost vector computed per start->goal path. 'static' = computable from Figma frames + prototype links (+ annotations). Never compare against a '3 clicks' rule: Porter 2003 and NN/g found no support for it.",
+  "version": "0.1.0",
+  "primary_metric": "klm_seconds_per_actor",
+  "metrics": [
+    { "id": "screens", "label": "Screens on shortest start->goal path", "static": true, "applies": "all", "note": "Overlays counted separately; compare vs alternative paths or a budget" },
+    { "id": "overlays", "label": "Modal/overlay steps", "static": true, "applies": "all" },
+    { "id": "taps", "label": "Taps/clicks incl. in-screen CHANGE_TO/SCROLL_TO", "static": true, "applies": "all", "note": "Secondary signal only" },
+    { "id": "fields", "label": "Input fields on path (optional included)", "static": true, "applies": "all", "weight_note": "Weighted above screens (Baymard)",
+      "thresholds_by_preset": { "consumer_checkout": { "warn": 8, "alert": 11.3 } } },
+    { "id": "decisions_per_screen", "label": "Equal-weight choices on a screen", "static": true, "applies": "all", "flag": ">=5 with no recommended default" },
+    { "id": "disclosure_depth", "label": "Nested overlays/accordions", "static": true, "applies": "all", "flag": ">2 levels (NN/g)" },
+    { "id": "klm_seconds_per_actor", "label": "KLM-predicted time per actor", "static": true, "applies": "all" },
+    { "id": "handoffs", "label": "Handoffs between actors", "static": "with_annotation", "applies": "actors != single" },
+    { "id": "elapsed_time", "label": "Elapsed time incl. waits", "static": "with_annotation", "applies": "actors != single or waits present" },
+    { "id": "annual_time_cost", "label": "Frequency x time x users x cost", "static": "with_annotation", "applies": "frequency == daily" },
+    { "id": "dead_ends", "label": "Frames with no outgoing edge that are not goals", "static": true, "applies": "all", "severity": "defect" },
+    { "id": "orphans", "label": "Unreachable frames", "static": true, "applies": "all", "severity": "defect" },
+    { "id": "null_destinations", "label": "Reactions whose destinationId is null", "static": true, "applies": "all", "severity": "defect" },
+    { "id": "loops", "label": "Back-and-forth loops between steps", "static": true, "applies": "all" },
+    { "id": "confirm_budget", "label": "Confirmations + alerts on path", "static": true, "applies": "all", "invariant": "must not grow after a proposal" }
+  ],
+  "post_launch_validation": {
+    "static": false,
+    "metrics": ["task_success", "measured_time", "SEQ", "SUS", "HEART", "throughput", "error_rework", "time_to_proficiency"],
+    "rule": "Measure only after the learning period (Project Ernestine: 9% slowdown month 1 vs 3.4% once stable).",
+    "pairing": "Every accepted change ships one efficiency metric + one harm metric."
+  },
+  "multi_actor_regression_rule": "Flag any proposal that cuts clicks but adds a handoff or a wait as a probable regression."
+}

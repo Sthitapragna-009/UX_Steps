@@ -1,0 +1,158 @@
+{
+  "profile": {
+    "preset": "enterprise_ops_console",
+    "usage": {
+      "occurrences_per_user_per_day": 6,
+      "users": 400,
+      "working_days": 230,
+      "loaded_cost_per_hour": 25
+    }
+  },
+  "actors": [
+    {
+      "id": "requester"
+    },
+    {
+      "id": "manager"
+    },
+    {
+      "id": "finance"
+    }
+  ],
+  "frames": [
+    {
+      "id": "new_expense",
+      "name": "New expense",
+      "actor": "requester",
+      "inputs": [
+        {
+          "label": "Amount",
+          "kind": "amount"
+        },
+        {
+          "label": "Category",
+          "kind": "selection"
+        },
+        {
+          "label": "Business justification",
+          "kind": "free_text_short"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Submit for approval",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "notif",
+      "name": "Notification: approval needed",
+      "actor": "manager",
+      "text": [
+        "Expense pending approval"
+      ]
+    },
+    {
+      "id": "mgr_home",
+      "name": "Home dashboard",
+      "actor": "manager",
+      "actions": [
+        {
+          "label": "Approvals"
+        },
+        {
+          "label": "Reports"
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "Approvals queue",
+      "actor": "manager",
+      "actions": [
+        {
+          "label": "Open"
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "name": "Approve expense",
+      "actor": "manager",
+      "text": [
+        "Review expense ₹4,500"
+      ],
+      "actions": [
+        {
+          "label": "Approve",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Reject"
+        }
+      ]
+    },
+    {
+      "id": "payout",
+      "name": "Reimbursement payout",
+      "actor": "finance",
+      "text": [
+        "Payout to employee bank account"
+      ],
+      "value_release": true,
+      "actions": [
+        {
+          "label": "Release payout",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "name": "Paid",
+      "actor": "finance"
+    }
+  ],
+  "edges": [
+    {
+      "from": "new_expense",
+      "to": "notif",
+      "navigation": "NAVIGATE",
+      "handoff_to": "manager",
+      "wait_seconds": 14400
+    },
+    {
+      "from": "notif",
+      "to": "mgr_home",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "mgr_home",
+      "to": "queue",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "queue",
+      "to": "approve",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "approve",
+      "to": "payout",
+      "navigation": "NAVIGATE",
+      "handoff_to": "finance"
+    },
+    {
+      "from": "payout",
+      "to": "done",
+      "navigation": "NAVIGATE"
+    }
+  ],
+  "starts": [
+    "new_expense"
+  ],
+  "goals": [
+    "done"
+  ]
+}

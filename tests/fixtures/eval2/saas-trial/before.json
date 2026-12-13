@@ -1,0 +1,32 @@
+{
+  "source":"manual",
+  "profile":{"preset":"saas_plg_onboarding"},
+  "frames":[
+    {"id":"signup","name":"Sign up","inputs":[{"label":"Work email","kind":"email"},{"label":"Password","kind":"free_text_short"}],"actions":[{"label":"Create account","emphasis":"primary"}]},
+    {"id":"verify","name":"Verify your email","text":["We sent a link to your inbox"],"actions":[{"label":"Resend"}]},
+    {"id":"card","name":"Start your 14-day trial","text":["Credit card required. You won't be charged until the trial ends."],"inputs":[{"label":"Card number","kind":"card_number"},{"label":"Expiry","kind":"date"},{"label":"CVV","kind":"free_text_short"}],"actions":[{"label":"Start trial","emphasis":"primary"}]},
+    {"id":"q_role","name":"What's your role?","inputs":[{"label":"Role","kind":"selection"}],"actions":[{"label":"Next","emphasis":"primary"}]},
+    {"id":"q_team","name":"How big is your team?","inputs":[{"label":"Team size","kind":"selection"}],"actions":[{"label":"Next","emphasis":"primary"}]},
+    {"id":"q_use","name":"What will you use it for?","inputs":[{"label":"Use case","kind":"selection"}],"actions":[{"label":"Next","emphasis":"primary"}]},
+    {"id":"q_ind","name":"Your industry","inputs":[{"label":"Industry","kind":"selection"}],"actions":[{"label":"Next","emphasis":"primary"}]},
+    {"id":"q_heard","name":"How did you hear about us?","inputs":[{"label":"How did you hear about us","kind":"selection"}],"actions":[{"label":"Next","emphasis":"primary"}]},
+    {"id":"q_goals","name":"Your goals","inputs":[{"label":"Goals","kind":"selection"}],"actions":[{"label":"Next","emphasis":"primary"}]},
+    {"id":"invite","name":"Invite at least 3 teammates","text":["You must invite at least 3 teammates to continue"],"inputs":[{"label":"Teammate email 1","kind":"email"},{"label":"Teammate email 2","kind":"email"},{"label":"Teammate email 3","kind":"email"}],"actions":[{"label":"Send invites","emphasis":"primary"}]},
+    {"id":"empty","name":"Your workspace","text":["No projects yet"],"actions":[{"label":"New project","emphasis":"primary"}]},
+    {"id":"project","name":"First project created","text":["Project 'Launch plan' created"]}
+  ],
+  "edges":[
+    {"from":"signup","to":"verify","navigation":"NAVIGATE"},
+    {"from":"verify","to":"card","navigation":"NAVIGATE","wait_seconds":60},
+    {"from":"card","to":"q_role","navigation":"NAVIGATE"},
+    {"from":"q_role","to":"q_team","navigation":"NAVIGATE"},
+    {"from":"q_team","to":"q_use","navigation":"NAVIGATE"},
+    {"from":"q_use","to":"q_ind","navigation":"NAVIGATE"},
+    {"from":"q_ind","to":"q_heard","navigation":"NAVIGATE"},
+    {"from":"q_heard","to":"q_goals","navigation":"NAVIGATE"},
+    {"from":"q_goals","to":"invite","navigation":"NAVIGATE"},
+    {"from":"invite","to":"empty","navigation":"NAVIGATE"},
+    {"from":"empty","to":"project","navigation":"NAVIGATE"}
+  ],
+  "starts":["signup"],"goals":["project"],"time_to_value_event":"project"
+}

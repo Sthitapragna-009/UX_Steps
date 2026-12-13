@@ -1,0 +1,263 @@
+{
+  "source": "manual",
+  "profile": {
+    "preset": "marketplace_onboarding",
+    "overrides": {
+      "business_model": "C2C",
+      "regions": [
+        "IN"
+      ],
+      "entity_risk_tier": "individual_low_volume"
+    }
+  },
+  "actors": [
+    {
+      "id": "seller"
+    },
+    {
+      "id": "buyer"
+    },
+    {
+      "id": "platform"
+    }
+  ],
+  "time_to_value_event": "publish",
+  "frames": [
+    {
+      "id": "phone",
+      "name": "Sign up with phone",
+      "actor": "seller",
+      "inputs": [
+        {
+          "label": "Phone number",
+          "kind": "phone",
+          "autofill": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Send OTP",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "otp",
+      "name": "Enter OTP",
+      "actor": "seller",
+      "text": [
+        "Enter the 6-digit code sent to +91 98xxxx"
+      ],
+      "inputs": [
+        {
+          "label": "OTP",
+          "kind": "otp",
+          "autofill": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Verify",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "listing",
+      "name": "Create listing from photos",
+      "actor": "seller",
+      "merged_from": [
+        "listing"
+      ],
+      "text": [
+        "Item: Prestige frying skillet",
+        "Details filled from your photos"
+      ],
+      "inputs": [
+        {
+          "label": "Photos",
+          "kind": "selection"
+        },
+        {
+          "label": "Title",
+          "prefilled": true
+        },
+        {
+          "label": "Category",
+          "prefilled": true
+        },
+        {
+          "label": "Brand",
+          "prefilled": true
+        },
+        {
+          "label": "Condition",
+          "kind": "selection"
+        },
+        {
+          "label": "Price",
+          "kind": "amount"
+        },
+        {
+          "label": "Pickup PIN code",
+          "kind": "postcode",
+          "autofill": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Post now",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "name": "Listing published",
+      "actor": "seller",
+      "text": [
+        "Your listing is live"
+      ]
+    },
+    {
+      "id": "buyer_pay",
+      "name": "Buyer pays into escrow",
+      "actor": "buyer",
+      "text": [
+        "Pay ₹850 – held safely until you confirm receipt"
+      ],
+      "actions": [
+        {
+          "label": "Pay ₹850",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "buyer_confirm",
+      "name": "Confirm receipt",
+      "actor": "buyer",
+      "text": [
+        "Did you receive the item as described?",
+        "Auto-confirms in 2 days unless you report a problem"
+      ],
+      "actions": [
+        {
+          "label": "Yes, release payment",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Report a problem"
+        }
+      ]
+    },
+    {
+      "id": "kyc",
+      "name": "Verify to get paid (KYC)",
+      "actor": "seller",
+      "merged_from": [
+        "kyc_pan",
+        "kyc_aadhaar",
+        "kyc_selfie",
+        "kyc_bank"
+      ],
+      "text": [
+        "Verify your identity to receive ₹850",
+        "Fetched from DigiLocker / CKYC"
+      ],
+      "inputs": [
+        {
+          "label": "PAN number",
+          "prefilled": true
+        },
+        {
+          "label": "Aadhaar OTP",
+          "kind": "otp",
+          "autofill": true
+        },
+        {
+          "label": "Selfie",
+          "kind": "selection"
+        },
+        {
+          "label": "Account holder name",
+          "prefilled": true
+        },
+        {
+          "label": "Bank account number"
+        },
+        {
+          "label": "IFSC"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Verify and get paid",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "payout",
+      "name": "Payout to seller",
+      "actor": "platform",
+      "value_release": "money",
+      "text": [
+        "₹850 sent to seller's bank account"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "phone",
+      "to": "otp",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "otp",
+      "to": "listing",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "publish",
+      "to": "buyer_pay",
+      "navigation": "NAVIGATE",
+      "handoff_to": "buyer",
+      "wait_seconds": 259200
+    },
+    {
+      "from": "buyer_pay",
+      "to": "buyer_confirm",
+      "navigation": "NAVIGATE",
+      "wait_seconds": 172800
+    },
+    {
+      "from": "buyer_confirm",
+      "to": "kyc",
+      "navigation": "NAVIGATE",
+      "handoff_to": "seller",
+      "wait_seconds": 3600
+    },
+    {
+      "from": "kyc",
+      "to": "payout",
+      "navigation": "NAVIGATE",
+      "handoff_to": "platform",
+      "wait_seconds": 60
+    },
+    {
+      "from": "listing",
+      "to": "publish",
+      "navigation": "NAVIGATE"
+    }
+  ],
+  "starts": [
+    "phone"
+  ],
+  "goals": [
+    "payout"
+  ],
+  "meta": {
+    "accepts_new_handoff": true
+  }
+}

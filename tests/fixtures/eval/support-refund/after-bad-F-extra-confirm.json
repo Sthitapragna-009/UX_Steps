@@ -1,0 +1,197 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "enterprise_ops_console",
+  "overrides": {
+   "regions": [
+    "US"
+   ]
+  },
+  "usage": {
+   "occurrences_per_user_per_day": 40,
+   "users": 200,
+   "loaded_cost_per_hour": 30
+  }
+ },
+ "actors": [
+  {
+   "id": "agent"
+  },
+  {
+   "id": "supervisor"
+  },
+  {
+   "id": "system"
+  }
+ ],
+ "frames": [
+  {
+   "id": "email",
+   "name": "Email notification",
+   "actor": "agent",
+   "text": [
+    "New refund request #T-5521"
+   ],
+   "actions": [
+    {
+     "label": "Open ticket",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "ticket_refund",
+   "name": "Ticket with refund panel",
+   "actor": "agent",
+   "merged_from": [
+    "ticket",
+    "orders",
+    "refund_form"
+   ],
+   "text": [
+    "Customer requests refund for order #A1234",
+    "Order A1234 total $240.00 (fetched from Orders)",
+    "Refunds over $100 need supervisor approval"
+   ],
+   "inputs": [
+    {
+     "label": "Order ID",
+     "prefilled": true
+    },
+    {
+     "label": "Refund amount",
+     "kind": "amount",
+     "prefilled": true
+    },
+    {
+     "label": "Reason",
+     "kind": "selection",
+     "prefilled": true
+    },
+    {
+     "label": "Refund method",
+     "kind": "selection",
+     "prefilled": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Request refund $240.00",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Reply"
+    }
+   ]
+  },
+  {
+   "id": "confirm0",
+   "name": "Are you sure?",
+   "actor": "agent",
+   "is_overlay": true,
+   "text": [
+    "Are you sure? Refund $240.00"
+   ],
+   "actions": [
+    {
+     "label": "Confirm",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Cancel"
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "name": "Confirm refund",
+   "actor": "agent",
+   "is_overlay": true,
+   "irreversible": true,
+   "text": [
+    "Refund $240.00 to Visa •• 4242 for order A1234? This cannot be reversed once approved."
+   ],
+   "actions": [
+    {
+     "label": "Send for approval",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Cancel"
+    }
+   ]
+  },
+  {
+   "id": "sup_notif_queue",
+   "name": "Supervisor approval notification",
+   "actor": "supervisor",
+   "merged_from": [
+    "sup_notif",
+    "sup_queue"
+   ],
+   "text": [
+    "Refund $240.00 for order A1234 from agent Priya",
+    "Reason: damaged item"
+   ],
+   "actions": [
+    {
+     "label": "Approve",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Reject"
+    },
+    {
+     "label": "Open full ticket"
+    }
+   ]
+  },
+  {
+   "id": "processed",
+   "name": "Refund processed",
+   "actor": "system",
+   "value_release": true,
+   "irreversible": true,
+   "text": [
+    "Refund of $240.00 sent to customer's original payment method"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "email",
+   "to": "ticket_refund",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "ticket_refund",
+   "to": "confirm0",
+   "navigation": "OVERLAY"
+  },
+  {
+   "from": "confirm0",
+   "to": "confirm",
+   "navigation": "OVERLAY"
+  },
+  {
+   "from": "confirm",
+   "to": "sup_notif_queue",
+   "navigation": "NAVIGATE",
+   "handoff_to": "supervisor",
+   "wait_seconds": 3600
+  },
+  {
+   "from": "sup_notif_queue",
+   "to": "processed",
+   "navigation": "NAVIGATE",
+   "handoff_to": "system",
+   "wait_seconds": 5
+  }
+ ],
+ "starts": [
+  "email"
+ ],
+ "goals": [
+  "processed"
+ ]
+}

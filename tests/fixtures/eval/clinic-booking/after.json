@@ -1,0 +1,17 @@
+{
+  "source": "manual",
+  "profile": { "preset": "consumer_checkout", "overrides": { "regions": ["UK"], "money_regulation": "none" } },
+  "frames": [
+    { "id": "doctor", "name": "Choose doctor", "text": ["Book a GP in minutes"], "inputs": [{ "label": "Doctor", "kind": "selection" }], "actions": [{ "label": "Next", "emphasis": "primary" }] },
+    { "id": "slot", "name": "Choose slot", "inputs": [{ "label": "Time slot", "kind": "selection" }], "actions": [{ "label": "Next", "emphasis": "primary" }] },
+    { "id": "details", "name": "Your details", "merged_from": ["signup", "patient"], "text": ["Dr Shah, Tue 10:30", "Save details with a passkey (optional)"],
+      "inputs": [{ "label": "Full name", "kind": "full_name", "autofill": true }, { "label": "Date of birth", "kind": "date" }, { "label": "Phone", "kind": "phone", "autofill": true }, { "label": "Email", "kind": "email", "autofill": true }],
+      "actions": [{ "label": "Book Dr Shah, Tue 10:30", "emphasis": "primary" }, { "label": "Change slot" }] },
+    { "id": "booked", "name": "Booked", "text": ["You're booked with Dr Shah on Tue 10:30"] }
+  ],
+  "edges": [
+    { "from": "doctor", "to": "slot", "navigation": "NAVIGATE" }, { "from": "slot", "to": "details", "navigation": "NAVIGATE" },
+    { "from": "details", "to": "booked", "navigation": "NAVIGATE" }
+  ],
+  "starts": ["doctor"], "goals": ["booked"], "time_to_value_event": "slot"
+}

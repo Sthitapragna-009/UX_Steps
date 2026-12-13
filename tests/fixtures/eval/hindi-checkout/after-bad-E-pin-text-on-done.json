@@ -1,0 +1,140 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "business_model": "D2C",
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "frames": [
+  {
+   "id": "cart",
+   "name": "कार्ट",
+   "text": [
+    "आपका कार्ट",
+    "कुर्ता ₹1,299",
+    "Your cart",
+    "Kurta ₹1,299"
+   ],
+   "actions": [
+    {
+     "label": "चेकआउट करें (Checkout)",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "address",
+   "name": "पता (Address)",
+   "merged_from": [
+    "address"
+   ],
+   "text": [
+    "Guest checkout – account optional after order",
+    "अतिथि के रूप में जारी रखें (Continue as guest)"
+   ],
+   "inputs": [
+    {
+     "label": "Full name / पूरा नाम",
+     "kind": "full_name",
+     "autofill": true
+    },
+    {
+     "label": "Phone / फ़ोन",
+     "kind": "phone",
+     "autofill": true
+    },
+    {
+     "label": "PIN code / पिन कोड",
+     "kind": "postcode",
+     "autofill": true
+    },
+    {
+     "label": "Address line 1 / पता पंक्ति 1",
+     "autofill": true
+    },
+    {
+     "label": "City / शहर",
+     "prefilled": true
+    },
+    {
+     "label": "State / राज्य",
+     "prefilled": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "जारी रखें (Continue)",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Add address line 2",
+     "emphasis": "tertiary"
+    }
+   ]
+  },
+  {
+   "id": "payment",
+   "name": "भुगतान (Payment)",
+   "text": [
+    "Total ₹1,299",
+    "Pay with UPI app"
+   ],
+   "inputs": [
+    {
+     "label": "UPI app (GPay / PhonePe / Paytm)",
+     "kind": "selection"
+    },
+    {
+     "label": "Add travel insurance ₹49 / यात्रा बीमा जोड़ें ₹49",
+     "kind": "checkbox",
+     "default": false,
+     "optional": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "₹1,299 का भुगतान करें (Pay ₹1,299)",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "name": "ऑर्डर पूरा (Order placed)",
+   "value_release": true,
+   "text": [
+    "Your order has been placed",
+    "Save your details: create account with one tap (optional)",
+    "Enter UPI PIN"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "cart",
+   "to": "address",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "address",
+   "to": "payment",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "payment",
+   "to": "done",
+   "navigation": "NAVIGATE",
+   "wait_seconds": 3
+  }
+ ],
+ "starts": [
+  "cart"
+ ],
+ "goals": [
+  "done"
+ ]
+}

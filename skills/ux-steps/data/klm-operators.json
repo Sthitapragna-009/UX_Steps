@@ -1,0 +1,105 @@
+{
+  "$comment": "Editable KLM operator table (seconds). Seeded from Kieras 1993 / Card, Moran & Newell. Touch values from Holleis et al. CHI 2007 were taken from secondary lecture slides and must be checked against the paper before being trusted (verified: false).",
+  "version": "0.1.0",
+  "rms_error_note": "KLM predicts error-free skilled execution time with ~21% RMS error. It does not price comprehension.",
+  "operators": {
+    "K": {
+      "name": "Keystroke",
+      "seconds": 0.28,
+      "range": [
+        0.08,
+        1.2
+      ],
+      "source": "Kieras 1993 default for most users",
+      "verified": true
+    },
+    "P": {
+      "name": "Point (mouse)",
+      "seconds": 1.1,
+      "fitts": "0.1 * log2(D/S + 0.5)",
+      "source": "Kieras 1993",
+      "verified": true
+    },
+    "B": {
+      "name": "Button press (click = down+up)",
+      "seconds": 0.2,
+      "source": "Kieras 1993",
+      "verified": true
+    },
+    "H": {
+      "name": "Home hands between keyboard and mouse",
+      "seconds": 0.4,
+      "source": "Kieras 1993",
+      "verified": true
+    },
+    "M": {
+      "name": "Mental preparation",
+      "seconds": 1.35,
+      "source": "Card, Moran & Newell",
+      "verified": true
+    },
+    "W": {
+      "name": "System wait not overlapped by M",
+      "seconds": null,
+      "source": "Per transition, from annotation",
+      "verified": true
+    },
+    "G": {
+      "name": "Gesture (touch)",
+      "seconds": 0.8,
+      "source": "Holleis et al. CHI 2007 (via slides)",
+      "verified": false
+    },
+    "SMacro": {
+      "name": "Attention shift phone<->world",
+      "seconds": 0.36,
+      "source": "Holleis et al. CHI 2007 (via slides)",
+      "verified": false
+    },
+    "SMicro": {
+      "name": "Attention shift within screen",
+      "seconds": 0.14,
+      "source": "Holleis et al. CHI 2007 (via slides)",
+      "verified": false
+    },
+    "Tap": {
+      "name": "Touch tap (P+B equivalent)",
+      "seconds": null,
+      "source": "Touch-Level Model timings not found; derive from P+B until calibrated",
+      "verified": false
+    }
+  },
+  "distraction_multiplier": {
+    "slight": 1.06,
+    "strong": 1.21,
+    "source": "Holleis et al. CHI 2007 (via slides)",
+    "verified": false
+  },
+  "field_entry_estimates": {
+    "$comment": "Characters typed per field type when not autofilled. Design defaults; calibrate.",
+    "full_name": 15,
+    "email": 22,
+    "phone": 10,
+    "postcode": 6,
+    "otp": 6,
+    "pin": 4,
+    "amount": 4,
+    "free_text_short": 20,
+    "card_number": 16,
+    "date": 8,
+    "selection": 0,
+    "toggle": 0,
+    "voice": 0
+  },
+  "m_placement": {
+    "rule": "One M per genuine decision (screen with >=2 meaningful choices, or a value the user must recall/decide). No M before a lone 'Next/Continue' after a filled field (anticipated action). One M before each field the user must think about; none for autofilled/prefilled fields.",
+    "source": "Card, Moran & Newell rules 0–4, reduced for screen graphs"
+  },
+  "reference_composites_web": {
+    "$comment": "Sauro composite times for web actions (secondary use only).",
+    "click": 3.73,
+    "type_in_field": 2.32,
+    "date_picker": 6.81,
+    "scroll": 3.96
+  }
+}

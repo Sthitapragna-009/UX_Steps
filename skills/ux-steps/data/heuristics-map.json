@@ -1,0 +1,34 @@
+{
+  "$comment": "How the three design skills the user named feed UX Steps. Each entry maps a heuristic to what the step engine checks. ui-ux-pro-max: only its SKILL.md priority table was available in this environment (no search data), so entries citing it come from that table, not a database match.",
+  "version": "0.1.0",
+  "sources": {
+    "ux-heuristics": "Laws of UX, Nielsen's 10, error/edge states, data display, visual, accessibility",
+    "design-guide": "zizi-skills:design-guide standing decisions",
+    "ui-ux-pro-max": "Priority table: accessibility, touch, performance, style, layout, type/color, animation, forms, navigation, charts"
+  },
+  "map": [
+    { "heuristic": "Hick's Law", "from": "ux-heuristics", "step_check": "decisions_per_screen; >=5 equal options with no default -> smart_defaults" },
+    { "heuristic": "Fitts's Law", "from": "ux-heuristics", "step_check": "P operator via Fitts from layer bounds; primary CTA must be the largest target; destructive not larger than constructive" },
+    { "heuristic": "Miller's Law", "from": "ux-heuristics", "step_check": "Wizards >5–7 steps flagged; dashboards prioritise 3–5 metrics" },
+    { "heuristic": "Jakob's Law", "from": "ux-heuristics", "step_check": "wrong_template failure mode; platform conventions for back/search/settings" },
+    { "heuristic": "Doherty Threshold", "from": "ux-heuristics", "step_check": "W operator; optimistic UI for toggles/saves removes waits" },
+    { "heuristic": "Zeigarnik Effect", "from": "ux-heuristics", "step_check": "Multi-step flows that remain must show progress" },
+    { "heuristic": "H1 Visibility of system status", "from": "ux-heuristics", "step_check": "Cooling periods/holds must show reason + end time (IMPROVE)" },
+    { "heuristic": "H3 User control and freedom", "from": "ux-heuristics", "step_check": "undo_not_confirm; back preserves state; cancel parity" },
+    { "heuristic": "H5 Error prevention", "from": "ux-heuristics", "step_check": "Destructive confirms stay for irreversible tier only; others become undo" },
+    { "heuristic": "H6 Recognition over recall", "from": "ux-heuristics", "step_check": "Prefill current values; recent items; saved_views" },
+    { "heuristic": "H7 Flexibility and efficiency", "from": "ux-heuristics", "step_check": "ACCELERATE verdict: shortcuts, bulk actions, inline edit beside guided path" },
+    { "heuristic": "H8 Minimalist design", "from": "ux-heuristics", "step_check": "Forms ask only what is needed; hide_rare_fields" },
+    { "heuristic": "H9 Error recovery", "from": "ux-heuristics", "step_check": "Errors keep user input – re-entry after an error counts as extra steps" },
+    { "heuristic": "Empty / loading / error states", "from": "ux-heuristics", "step_check": "missing_states failure mode" },
+    { "heuristic": "Filters persist; deep links", "from": "ux-heuristics", "step_check": "saved_views; deep_linked_notifications" },
+    { "heuristic": "Destructive actions always confirm", "from": "design-guide", "step_check": "Reconciled: confirm for irreversible; undo for reversible (Critical_UX risk-and-confirmation)" },
+    { "heuristic": "No silent failures into empty states", "from": "design-guide", "step_check": "A swallowed failure forces the user to retry = hidden steps; flag" },
+    { "heuristic": "Never use color alone for state", "from": "design-guide", "step_check": "Verdict annotations in the plugin use icon + label + color" },
+    { "heuristic": "Recommend one option, don't offer a menu", "from": "design-guide", "step_check": "Proposals present one recommended move per finding, alternatives collapsed" },
+    { "heuristic": "Touch targets >=44x44, 8px spacing", "from": "ui-ux-pro-max", "step_check": "Mis-tap risk adds steps; flag small primary targets on mobile profiles" },
+    { "heuristic": "Forms: visible labels, error near field, progressive disclosure", "from": "ui-ux-pro-max", "step_check": "Progressive disclosure depth <=2; inline validation avoids submit-fix loops" },
+    { "heuristic": "Navigation: predictable back, bottom nav <=5, deep linking", "from": "ui-ux-pro-max", "step_check": "loops metric; deep links; bottom nav item count" },
+    { "heuristic": "Loading feedback / no instant state changes", "from": "ui-ux-pro-max", "step_check": "Buttons without feedback cause double submits (practitioner report)" }
+  ]
+}

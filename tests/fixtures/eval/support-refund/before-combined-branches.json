@@ -1,0 +1,273 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "enterprise_ops_console",
+  "overrides": {
+   "regions": [
+    "US"
+   ]
+  },
+  "usage": {
+   "occurrences_per_user_per_day": 40,
+   "users": 200,
+   "loaded_cost_per_hour": 30
+  }
+ },
+ "actors": [
+  {
+   "id": "agent",
+   "role": "Support agent"
+  },
+  {
+   "id": "supervisor",
+   "role": "Support supervisor"
+  }
+ ],
+ "frames": [
+  {
+   "id": "email",
+   "name": "Email notification",
+   "actor": "agent",
+   "text": [
+    "New refund request"
+   ],
+   "actions": [
+    {
+     "label": "Open app",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "name": "Home dashboard",
+   "actor": "agent",
+   "text": [
+    "Open tickets",
+    "Team stats"
+   ],
+   "actions": [
+    {
+     "label": "Search",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "name": "Ticket search",
+   "actor": "agent",
+   "inputs": [
+    {
+     "label": "Ticket number",
+     "kind": "free_text_short"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Search",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "ticket",
+   "name": "Ticket view",
+   "actor": "agent",
+   "text": [
+    "Customer requests refund for order #A1234",
+    "Order ID A1234"
+   ],
+   "actions": [
+    {
+     "label": "Reply"
+    },
+    {
+     "label": "Escalate"
+    },
+    {
+     "label": "Close ticket"
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "name": "Orders system lookup",
+   "actor": "agent",
+   "text": [
+    "Separate Orders system"
+   ],
+   "inputs": [
+    {
+     "label": "Order ID",
+     "kind": "free_text_short"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Find order",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "refund_form",
+   "name": "Refund form",
+   "actor": "agent",
+   "text": [
+    "Order A1234 total $240.00"
+   ],
+   "inputs": [
+    {
+     "label": "Refund amount",
+     "kind": "amount"
+    },
+    {
+     "label": "Reason",
+     "kind": "selection"
+    },
+    {
+     "label": "Refund method",
+     "kind": "selection"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Submit refund",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Cancel"
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "name": "Are you sure?",
+   "actor": "agent",
+   "is_overlay": true,
+   "text": [
+    "Are you sure you want to refund this order?"
+   ],
+   "actions": [
+    {
+     "label": "Confirm",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Cancel"
+    }
+   ]
+  },
+  {
+   "id": "sup_notif",
+   "name": "Supervisor notification",
+   "actor": "supervisor",
+   "text": [
+    "Refund over $100 awaiting approval"
+   ],
+   "actions": [
+    {
+     "label": "Open",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "sup_queue",
+   "name": "Approval queue",
+   "actor": "supervisor",
+   "text": [
+    "Pending approval: refund $240.00 for order A1234 requested by agent"
+   ],
+   "actions": [
+    {
+     "label": "Approve",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Reject"
+    }
+   ]
+  },
+  {
+   "id": "processed",
+   "name": "Refund processed",
+   "actor": "system",
+   "value_release": true,
+   "irreversible": true,
+   "text": [
+    "Refund of $240.00 sent to customer's original payment method"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "email",
+   "to": "home",
+   "navigation": "NAVIGATE",
+   "via_label": "Open app"
+  },
+  {
+   "from": "home",
+   "to": "search",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "search",
+   "to": "ticket",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "ticket",
+   "to": "orders",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "orders",
+   "to": "refund_form",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "refund_form",
+   "to": "confirm",
+   "navigation": "OVERLAY",
+   "via_label": "Submit refund"
+  },
+  {
+   "from": "confirm",
+   "to": "sup_notif",
+   "navigation": "CONDITIONAL",
+   "via_label": "Confirm (amount > $100)",
+   "handoff_to": "supervisor",
+   "wait_seconds": 3600
+  },
+  {
+   "from": "sup_notif",
+   "to": "sup_queue",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "sup_queue",
+   "to": "processed",
+   "navigation": "NAVIGATE",
+   "via_label": "Approve",
+   "handoff_to": "system",
+   "wait_seconds": 5
+  },
+  {
+   "from": "confirm",
+   "to": "processed",
+   "navigation": "CONDITIONAL",
+   "via_label": "Confirm (amount <= $100)",
+   "handoff_to": "system",
+   "wait_seconds": 5
+  }
+ ],
+ "starts": [
+  "email"
+ ],
+ "goals": [
+  "processed"
+ ]
+}

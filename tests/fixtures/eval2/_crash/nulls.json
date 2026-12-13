@@ -1,0 +1,1 @@
+{"profile":{"preset":"consumer_checkout"},"frames":[{"id":"a","name":"A","inputs":[{"label":null}],"actions":[null]},{"id":"b"}],"edges":[{"from":"a","to":"b"}],"starts":["a"],"goals":["b"]}

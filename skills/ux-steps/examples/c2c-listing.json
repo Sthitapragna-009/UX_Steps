@@ -1,0 +1,312 @@
+{
+  "source": "manual",
+  "profile": {
+    "preset": "marketplace_onboarding",
+    "overrides": {
+      "business_model": "C2C",
+      "regions": [
+        "IN"
+      ],
+      "entity_risk_tier": "individual_low_volume"
+    }
+  },
+  "actors": [
+    {
+      "id": "seller"
+    },
+    {
+      "id": "buyer"
+    },
+    {
+      "id": "platform"
+    }
+  ],
+  "time_to_value_event": "publish",
+  "frames": [
+    {
+      "id": "phone",
+      "name": "Sign up with phone",
+      "actor": "seller",
+      "inputs": [
+        {
+          "label": "Phone number",
+          "kind": "phone"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Send OTP",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "otp",
+      "name": "Enter OTP",
+      "actor": "seller",
+      "text": [
+        "Enter the 6-digit code sent to +91 98xxxx"
+      ],
+      "inputs": [
+        {
+          "label": "OTP",
+          "kind": "otp"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Verify",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "kyc_pan",
+      "name": "KYC – PAN",
+      "actor": "seller",
+      "text": [
+        "Verify your identity before you can sell"
+      ],
+      "inputs": [
+        {
+          "label": "PAN number"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Next",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "kyc_aadhaar",
+      "name": "KYC – Aadhaar",
+      "actor": "seller",
+      "inputs": [
+        {
+          "label": "Aadhaar number"
+        },
+        {
+          "label": "Aadhaar OTP",
+          "kind": "otp"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Next",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "kyc_selfie",
+      "name": "KYC – Selfie",
+      "actor": "seller",
+      "text": [
+        "Take a selfie"
+      ],
+      "actions": [
+        {
+          "label": "Capture",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "kyc_bank",
+      "name": "Payout bank account",
+      "actor": "seller",
+      "inputs": [
+        {
+          "label": "Account holder name",
+          "kind": "full_name"
+        },
+        {
+          "label": "Bank account number"
+        },
+        {
+          "label": "IFSC"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Verify bank",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "listing",
+      "name": "Create listing",
+      "actor": "seller",
+      "text": [
+        "Item: Prestige non-stick pan"
+      ],
+      "inputs": [
+        {
+          "label": "Title"
+        },
+        {
+          "label": "Category",
+          "kind": "selection"
+        },
+        {
+          "label": "Brand"
+        },
+        {
+          "label": "Model"
+        },
+        {
+          "label": "Condition"
+        },
+        {
+          "label": "Description"
+        },
+        {
+          "label": "Price",
+          "kind": "amount"
+        },
+        {
+          "label": "Original price",
+          "kind": "amount"
+        },
+        {
+          "label": "Size"
+        },
+        {
+          "label": "Colour"
+        },
+        {
+          "label": "Pickup city"
+        },
+        {
+          "label": "Pickup PIN code",
+          "kind": "postcode"
+        },
+        {
+          "label": "Photos"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Preview",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "name": "Listing published",
+      "actor": "seller",
+      "value_release": "publication",
+      "text": [
+        "Your listing is live"
+      ]
+    },
+    {
+      "id": "buyer_pay",
+      "name": "Buyer pays into escrow",
+      "actor": "buyer",
+      "text": [
+        "Pay ₹850 – held safely until you confirm receipt"
+      ],
+      "actions": [
+        {
+          "label": "Pay ₹850",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "buyer_confirm",
+      "name": "Confirm receipt",
+      "actor": "buyer",
+      "text": [
+        "Did you receive the item as described?"
+      ],
+      "actions": [
+        {
+          "label": "Yes, release payment",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Report a problem"
+        }
+      ]
+    },
+    {
+      "id": "payout",
+      "name": "Payout to seller",
+      "actor": "platform",
+      "value_release": "money",
+      "text": [
+        "₹850 sent to seller's bank account"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "phone",
+      "to": "otp",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "otp",
+      "to": "kyc_pan",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "kyc_pan",
+      "to": "kyc_aadhaar",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "kyc_aadhaar",
+      "to": "kyc_selfie",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "kyc_selfie",
+      "to": "kyc_bank",
+      "navigation": "NAVIGATE",
+      "wait_seconds": 60
+    },
+    {
+      "from": "kyc_bank",
+      "to": "listing",
+      "navigation": "NAVIGATE",
+      "wait_seconds": 30
+    },
+    {
+      "from": "listing",
+      "to": "publish",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "from": "publish",
+      "to": "buyer_pay",
+      "navigation": "NAVIGATE",
+      "handoff_to": "buyer",
+      "wait_seconds": 259200
+    },
+    {
+      "from": "buyer_pay",
+      "to": "buyer_confirm",
+      "navigation": "NAVIGATE",
+      "wait_seconds": 172800
+    },
+    {
+      "from": "buyer_confirm",
+      "to": "payout",
+      "navigation": "NAVIGATE",
+      "handoff_to": "platform"
+    }
+  ],
+  "starts": [
+    "phone"
+  ],
+  "goals": [
+    "payout"
+  ]
+}

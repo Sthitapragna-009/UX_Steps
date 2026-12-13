@@ -1,0 +1,81 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "regulated_money",
+  "overrides": {
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "frames": [
+  {
+   "id": "checkout",
+   "name": "Checkout",
+   "text": [
+    "Total \u20b912,000",
+    "BNPL by FlexiPay"
+   ],
+   "actions": [
+    {
+     "label": "Pay in 3",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Pay with UPI"
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "name": "Pay in 3 \u2013 \u20b94,000 today",
+   "text": [
+    "3 payments of \u20b94,000",
+    "By continuing you accept the Terms (PDF)"
+   ],
+   "inputs": [
+    {
+     "label": "I agree to the Terms",
+     "kind": "checkbox"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Accept & pay",
+     "emphasis": "primary"
+    },
+    {
+     "label": "View loan agreement (PDF)",
+     "emphasis": "tertiary"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "name": "Order placed",
+   "text": [
+    "First instalment \u20b94,000 paid"
+   ],
+   "value_release": "money"
+  }
+ ],
+ "edges": [
+  {
+   "from": "checkout",
+   "to": "terms",
+   "navigation": "NAVIGATE",
+   "via_label": "Pay in 3"
+  },
+  {
+   "from": "terms",
+   "to": "done",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "checkout"
+ ],
+ "goals": [
+  "done"
+ ]
+}

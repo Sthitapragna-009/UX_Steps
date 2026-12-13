@@ -1,0 +1,112 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "business_model": "D2C",
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "frames": [
+  {
+   "id": "email",
+   "name": "Start your coffee subscription",
+   "inputs": [
+    {
+     "label": "Email",
+     "kind": "email",
+     "autofill": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Continue",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "name": "Plan, address and payment",
+   "text": [
+    "\u20b9899 / month, billed monthly via UPI AutoPay",
+    "Next delivery 18 Dec"
+   ],
+   "inputs": [
+    {
+     "label": "Plan",
+     "kind": "selection",
+     "prefilled": true
+    },
+    {
+     "label": "Full name",
+     "kind": "full_name",
+     "autofill": true
+    },
+    {
+     "label": "Address line 1",
+     "kind": "free_text_short",
+     "autofill": true
+    },
+    {
+     "label": "PIN code",
+     "kind": "postcode",
+     "autofill": true
+    },
+    {
+     "label": "City",
+     "kind": "free_text_short",
+     "prefilled": true
+    },
+    {
+     "label": "State",
+     "kind": "selection",
+     "prefilled": true
+    },
+    {
+     "label": "UPI app",
+     "kind": "selection"
+    },
+    {
+     "label": "Get offers and updates on WhatsApp",
+     "kind": "toggle",
+     "default": false
+    }
+   ],
+   "actions": [
+    {
+     "label": "Set up AutoPay",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "name": "You're subscribed",
+   "text": [
+    "First charge \u20b9899 today"
+   ],
+   "value_release": "money"
+  }
+ ],
+ "edges": [
+  {
+   "from": "email",
+   "to": "plan",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "plan",
+   "to": "done",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "email"
+ ],
+ "goals": [
+  "done"
+ ]
+}

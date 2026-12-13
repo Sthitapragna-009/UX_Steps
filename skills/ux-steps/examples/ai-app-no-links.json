@@ -1,0 +1,146 @@
+{
+  "source": "inferred_vision",
+  "profile": {
+    "preset": "consumer_checkout"
+  },
+  "frames": [
+    {
+      "id": "splash",
+      "name": "Splash",
+      "text": [
+        "Loading..."
+      ]
+    },
+    {
+      "id": "ob1",
+      "name": "Onboarding 1",
+      "text": [
+        "Welcome to FreshCart"
+      ],
+      "actions": [
+        {
+          "label": "Next",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Skip"
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "name": "Onboarding 2",
+      "text": [
+        "How it works"
+      ],
+      "actions": [
+        {
+          "label": "Next",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "name": "Onboarding 3",
+      "text": [
+        "Get started"
+      ],
+      "actions": [
+        {
+          "label": "Get started",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "signup",
+      "name": "Sign up",
+      "text": [
+        "Create account"
+      ],
+      "inputs": [
+        {
+          "label": "First name",
+          "kind": "full_name"
+        },
+        {
+          "label": "Last name",
+          "kind": "full_name"
+        },
+        {
+          "label": "Email",
+          "kind": "email"
+        },
+        {
+          "label": "Password",
+          "kind": "free_text_short"
+        },
+        {
+          "label": "Confirm password",
+          "kind": "free_text_short"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Create account",
+          "emphasis": "primary"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Home dashboard",
+      "actions": [
+        {
+          "label": "Groceries"
+        },
+        {
+          "label": "Deals"
+        },
+        {
+          "label": "Recipes"
+        },
+        {
+          "label": "Orders"
+        },
+        {
+          "label": "Wallet"
+        },
+        {
+          "label": "Settings"
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Orders list",
+      "actions": [
+        {
+          "label": "Archive order"
+        }
+      ]
+    },
+    {
+      "id": "archive_confirm",
+      "name": "Archive confirm",
+      "is_overlay": true,
+      "text": [
+        "Are you sure you want to archive this order?"
+      ],
+      "actions": [
+        {
+          "label": "Archive",
+          "emphasis": "primary"
+        },
+        {
+          "label": "Cancel"
+        }
+      ]
+    }
+  ],
+  "edges": [],
+  "goals": [
+    "orders"
+  ]
+}

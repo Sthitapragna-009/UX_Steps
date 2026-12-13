@@ -1,0 +1,10 @@
+{
+  "name": "ux-steps",
+  "version": "0.1.0",
+  "description": "UX Steps: measure and cut unnecessary steps in app and web flows without stripping the friction that protects people. Context-aware across B2C, D2C, C2C, C2B, B2B, B2B2B, B2B2C, SaaS, marketplaces and platforms; deterministic step-cost engine, seven verdicts, before/after proposals checked against safety invariants. Guard-rails from criticalUX.",
+  "author": { "name": "KSP", "url": "https://kspportfolio-one.vercel.app" },
+  "homepage": "https://github.com/Sthitapragna-009/UX_Steps",
+  "repository": "https://github.com/Sthitapragna-009/UX_Steps",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": ["design", "ux", "interaction-design", "user-flows", "friction", "dark-patterns", "sludge", "figma", "ai-generated-ui", "enterprise-ux", "fintech", "human-factors"]
+}

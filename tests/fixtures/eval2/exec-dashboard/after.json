@@ -1,0 +1,99 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "enterprise_ops_console",
+  "usage": {
+   "occurrences_per_user_per_day": 3,
+   "users": 50,
+   "working_days": 230,
+   "loaded_cost_per_hour": 40
+  }
+ },
+ "frames": [
+  {
+   "id": "kpi",
+   "name": "KPI overview dashboard",
+   "text": [
+    "Revenue, margin, footfall",
+    "Filters: Region \u203a Country \u203a City \u203a Store (breadcrumb)",
+    "Saved view: My stores"
+   ],
+   "inputs": [
+    {
+     "label": "Store",
+     "kind": "selection"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Export report",
+     "emphasis": "primary"
+    }
+   ],
+   "merged_from": [
+    "kpi",
+    "region",
+    "country",
+    "city",
+    "store"
+   ]
+  },
+  {
+   "id": "export",
+   "name": "Export report",
+   "is_overlay": true,
+   "inputs": [
+    {
+     "label": "Format",
+     "kind": "selection",
+     "prefilled": true
+    },
+    {
+     "label": "Date range",
+     "kind": "date",
+     "prefilled": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Email PDF",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Cancel"
+    }
+   ],
+   "merged_from": [
+    "fmt",
+    "date",
+    "sure"
+   ]
+  },
+  {
+   "id": "sent",
+   "name": "Report emailed",
+   "text": [
+    "We emailed the report to you"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "kpi",
+   "to": "export",
+   "navigation": "OVERLAY"
+  },
+  {
+   "from": "export",
+   "to": "sent",
+   "navigation": "NAVIGATE",
+   "wait_seconds": 5
+  }
+ ],
+ "starts": [
+  "kpi"
+ ],
+ "goals": [
+  "sent"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "business_model": "D2C",
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "task": {
+  "type": "exit",
+  "entry_reference_steps": 4
+ },
+ "frames": [
+  {
+   "id": "account",
+   "name": "Account",
+   "actions": [
+    {
+     "label": "Subscription"
+    }
+   ]
+  },
+  {
+   "id": "sub",
+   "name": "Subscription",
+   "text": [
+    "Monthly plan \u00b7 \u20b9899"
+   ],
+   "actions": [
+    {
+     "label": "Cancel subscription",
+     "emphasis": "secondary"
+    },
+    {
+     "label": "Pause delivery"
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "name": "Before you go",
+   "text": [
+    "We'll miss you! Here's 50% off your next 3 months"
+   ],
+   "actions": [
+    {
+     "label": "Claim offer",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Continue to cancel",
+     "emphasis": "tertiary"
+    }
+   ]
+  },
+  {
+   "id": "cancelled",
+   "name": "Subscription cancelled"
+  }
+ ],
+ "edges": [
+  {
+   "from": "account",
+   "to": "sub",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "sub",
+   "to": "confirm",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "confirm",
+   "to": "cancelled",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "account"
+ ],
+ "goals": [
+  "cancelled"
+ ]
+}

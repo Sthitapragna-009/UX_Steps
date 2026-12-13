@@ -1,0 +1,906 @@
+{
+  "$comment": "Protected-friction classes. Tags mirror Critical_UX (Sthitapragna-009/Critical_UX v0.3.0): REG = law/regulation (hard lock, cannot be dismissed), STD/RES = standard/research (dismiss only by naming an equal-or-stronger replacement control), PRAC/INF = practice/inference (advisory unless promoted here because loss falls on the user or a third party). Recognition cues are inferred convention – calibrate on real files.",
+  "version": "0.1.0",
+  "critical_ux_source": {
+    "repo": "Sthitapragna-009/Critical_UX",
+    "version": "0.3.0",
+    "commit": "20da399",
+    "automotive_repo": "Sthitapragna-009/automotive-hmi-ux"
+  },
+  "tag_strength": {
+    "REG": {
+      "dismissable": false
+    },
+    "STD": {
+      "dismissable": "with_replacement_control"
+    },
+    "RES": {
+      "dismissable": "with_replacement_control"
+    },
+    "PRAC": {
+      "dismissable": true,
+      "promoted_classes": [
+        "segregation_of_duties",
+        "reauth_privileged",
+        "agent_mandate"
+      ]
+    },
+    "INF": {
+      "dismissable": true,
+      "promoted_classes": [
+        "agent_mandate"
+      ]
+    }
+  },
+  "classes": [
+    {
+      "id": "strong_auth",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "money"
+      ],
+      "regions": [
+        "EU",
+        "UK",
+        "IN"
+      ],
+      "why": "SCA dynamic linking (EU Reg 2018/389 Art 5): amount + payee visible during auth; RBI AFA Directions 2025: two factors for all digital payments from 1 Apr 2026",
+      "cues": [
+        "Enter UPI PIN",
+        "Verify it's you",
+        "OTP",
+        "PIN",
+        "biometric",
+        "3DS",
+        "last step before money moves"
+      ],
+      "safe_reduction": [
+        "Regulated exemptions",
+        "Passkey/biometric instead of SMS OTP",
+        "OTP autofill"
+      ],
+      "must_keep": [
+        "Amount and payee visible on the auth surface"
+      ],
+      "sources": [
+        "https://www.legislation.gov.uk/eur/2018/389/article/5",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0"
+      ],
+      "match": [
+        "upi pin",
+        "enter pin",
+        "enter your pin",
+        "pin",
+        "otp",
+        "one-time password",
+        "one time password",
+        "one-time code",
+        "passcode",
+        "verify it's you",
+        "verify it’s you",
+        "face id",
+        "touch id",
+        "biometric",
+        "passkey",
+        "3d secure",
+        "3ds",
+        "authenticate",
+        "verification code"
+      ],
+      "exclude": [
+        "pin code",
+        "pincode",
+        "pinned",
+        "pin to top"
+      ],
+      "gates": "money",
+      "must_show_on_money": [
+        "amount",
+        "payee"
+      ]
+    },
+    {
+      "id": "payee",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "money"
+      ],
+      "why": "Creating/amending trusted beneficiaries requires SCA (Reg 2018/389 Ch III)",
+      "cues": [
+        "Add payee",
+        "Add beneficiary",
+        "first payment to new counterparty"
+      ],
+      "safe_reduction": [
+        "SCA once at add-time so later payments qualify for exemption"
+      ],
+      "sources": [
+        "https://www.legislation.gov.uk/eur/2018/389/chapter/III"
+      ],
+      "match": [
+        "add payee",
+        "add beneficiary",
+        "new payee",
+        "new beneficiary",
+        "beneficiary details",
+        "manage payees",
+        "add recipient",
+        "new recipient"
+      ],
+      "gates": "money"
+    },
+    {
+      "id": "payee_name_check",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "domains": [
+        "money"
+      ],
+      "promoted": true,
+      "why": "Confirmation of Payee / Verification of Payee / UPI registered name reduce misdirected and APP-fraud payments",
+      "cues": [
+        "Name doesn't match",
+        "Close match",
+        "Registered name"
+      ],
+      "safe_reduction": [
+        "Inline at entry",
+        "Auto-continue only on full match",
+        "'Go back' primary on no-match"
+      ],
+      "sources": [
+        "https://github.com/Sthitapragna-009/Critical_UX/blob/main/skills/money-flows/references/money-movement.md"
+      ],
+      "match": [
+        "name doesn't match",
+        "name does not match",
+        "name doesn’t match",
+        "close match",
+        "registered name",
+        "confirmation of payee",
+        "verification of payee",
+        "account holder name"
+      ],
+      "gates": "money"
+    },
+    {
+      "id": "review_before_money",
+      "verdict": "IMPROVE",
+      "tag": "RES",
+      "domains": [
+        "money"
+      ],
+      "why": "Review of irreversible money movement; a generic confirm is a weak control",
+      "cues": [
+        "Review",
+        "You're sending",
+        "Send ₹X",
+        "Confirm payment"
+      ],
+      "safe_reduction": [
+        "Merge review into the auth screen",
+        "Verb + amount on the button",
+        "Inline Edit links"
+      ],
+      "sources": [
+        "https://github.com/Sthitapragna-009/Critical_UX/blob/main/skills/critical-core/references/risk-and-confirmation.md"
+      ],
+      "match": [
+        "review payment",
+        "review and pay",
+        "review & pay",
+        "you're sending",
+        "you’re sending",
+        "you are sending",
+        "confirm payment",
+        "order summary",
+        "review order",
+        "review your order",
+        "confirm transfer",
+        "review transfer"
+      ],
+      "gates": "money"
+    },
+    {
+      "id": "cooling_limits",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "money"
+      ],
+      "regions": [
+        "IN",
+        "US"
+      ],
+      "why": "Cooling periods / new-user caps (UPI ₹5,000 first 24h on Android – secondary sources, duration configurable); Reg E 30-min remittance cancellation",
+      "cues": [
+        "countdown",
+        "Available from",
+        "limit for new users",
+        "cancel within 30 minutes"
+      ],
+      "safe_reduction": [
+        "Show reason and end time",
+        "Allow safe actions meanwhile"
+      ],
+      "configurable": {
+        "upi_new_user_cap_inr": 5000,
+        "upi_new_user_window_hours": 24
+      },
+      "sources": [
+        "https://support.google.com/pay/india/answer/7359498",
+        "https://consumerfinance.gov/rules-policy/regulations/1005/34"
+      ],
+      "match": [
+        "available from",
+        "cooling period",
+        "cooling-off",
+        "cooling off",
+        "limit for new users",
+        "new user limit",
+        "hold period",
+        "cancel within 30 minutes",
+        "on hold until",
+        "funds will be available"
+      ],
+      "gates": "money"
+    },
+    {
+      "id": "scam_warning",
+      "verdict": "IMPROVE",
+      "tag": "RES",
+      "domains": [
+        "money"
+      ],
+      "why": "Text warnings -4pp fraud; risk screening + safe-action buttons -18pp at -7pp legit completions (CeDEx 2023)",
+      "cues": [
+        "Why are you making this payment?",
+        "Stop this payment",
+        "scam"
+      ],
+      "safe_reduction": [
+        "Show only on risk signals",
+        "Vary the form",
+        "Escalate to hold or human, never to a self-attestation checkbox"
+      ],
+      "sources": [
+        "https://www.nottingham.ac.uk/cedex/documents/papers/cedex-discussion-paper-2023-08.pdf"
+      ],
+      "match": [
+        "why are you making this payment",
+        "is this a scam",
+        "scam",
+        "fraud warning",
+        "stop this payment",
+        "payment purpose",
+        "purpose of payment"
+      ],
+      "gates": "money"
+    },
+    {
+      "id": "kyc_value_release",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "identity",
+        "money"
+      ],
+      "why": "KYC/KYB/AML must pass before value release (payout, settlement, publication)",
+      "cues": [
+        "ID",
+        "PAN",
+        "GSTIN",
+        "UBO",
+        "Video KYC",
+        "Verify your business"
+      ],
+      "safe_reduction": [
+        "fetch_dont_ask",
+        "risk_tiered_checks",
+        "start_with_caps",
+        "Defer up to – never past – the value-release point"
+      ],
+      "sources": [
+        "https://razorpay.com/docs/partners/aggregators/onboarding-api/instant-activation",
+        "https://stripe.com/resources/more/reducing-seller-onboarding-friction"
+      ],
+      "match": [
+        "kyc",
+        "kyb",
+        "video kyc",
+        "verify your identity",
+        "verify your business",
+        "upload id",
+        "pan number",
+        "gstin",
+        "aadhaar",
+        "ubo",
+        "beneficial owner",
+        "id document",
+        "selfie",
+        "proof of address",
+        "tax id",
+        "ckyc",
+        "digilocker",
+        "pan card",
+        "permanent account number",
+        "verify bank account",
+        "bank account verification",
+        "penny drop",
+        "incorporation certificate",
+        "certificate of incorporation",
+        "directors",
+        "director id"
+      ],
+      "gates": "money"
+    },
+    {
+      "id": "credit_disclosure",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "credit"
+      ],
+      "why": "Key Fact Statement / APR disclosure and cooling-off; FCA wants positive friction before credit",
+      "cues": [
+        "Key Fact Statement",
+        "KFS",
+        "APR",
+        "before e-sign"
+      ],
+      "safe_reduction": [
+        "Layered disclosure",
+        "Comprehension check",
+        "Never a bare checkbox"
+      ],
+      "flag_reduction": true,
+      "sources": [
+        "https://fca.org.uk/publications/good-and-poor-practice/digital-design-customers-online-journeys",
+        "https://github.com/Sthitapragna-009/Critical_UX/blob/main/skills/money-flows/references/disclosure-and-ethics.md"
+      ],
+      "match": [
+        "key fact statement",
+        "kfs",
+        "annual percentage rate",
+        "loan agreement",
+        "interest rate",
+        "emi",
+        "credit agreement",
+        "schumer box",
+        "total cost of credit"
+      ],
+      "match_regex": [
+        "\\bapr\\b\\s*[:=]?\\s*\\d",
+        "\\d+(\\.\\d+)?\\s*%\\s*apr\\b",
+        "\\bapr\\s*\\(",
+        "representative apr"
+      ]
+    },
+    {
+      "id": "granular_consent",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "consent"
+      ],
+      "why": "GDPR Art 7; DPDP Rules 2025 (notice/consent from ~May 2027)",
+      "cues": [
+        "per-purpose toggles",
+        "I agree",
+        "consent"
+      ],
+      "safe_reduction": [
+        "Consolidate notices",
+        "Plain language"
+      ],
+      "not_protected": [
+        "Consent withdrawal path – must be as easy as giving consent"
+      ],
+      "sources": [
+        "https://gdpr-text.com/en/read/article-7/",
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655"
+      ],
+      "match": [
+        "consent",
+        "i agree",
+        "share my data",
+        "data sharing",
+        "marketing emails",
+        "marketing messages",
+        "marketing preferences",
+        "cookie preferences",
+        "allow tracking",
+        "personalised ads",
+        "personalized ads"
+      ],
+      "scope": "inputs"
+    },
+    {
+      "id": "segregation_of_duties",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "promoted": true,
+      "domains": [
+        "approval"
+      ],
+      "why": "Maker-checker / requester != approver under SOX, IFRS, FDA, banking; convenience overlap is the common failure",
+      "cues": [
+        "Submit for approval",
+        "Pending approval",
+        "Approve",
+        "Reject"
+      ],
+      "invariant": "Never merge steps across actors; never allow self-approval",
+      "safe_reduction": [
+        "Batch approve with count + total",
+        "Deep-linked action-in-notification"
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/training/modules/plan-implement-security-finance-operations/4-segregation-duties"
+      ],
+      "match": [
+        "submit for approval",
+        "send for approval",
+        "request approval",
+        "approve",
+        "reject",
+        "decline request"
+      ],
+      "scope": "actions",
+      "requires_multi_actor": true
+    },
+    {
+      "id": "audit_trail",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "promoted": true,
+      "domains": [
+        "approval"
+      ],
+      "cues": [
+        "Reason",
+        "Comment for audit",
+        "Justification"
+      ],
+      "safe_reduction": [
+        "Prefill reason from context"
+      ],
+      "must_keep": [
+        "The field itself"
+      ],
+      "match": [
+        "reason",
+        "justification",
+        "comment for audit",
+        "audit note",
+        "audit comment",
+        "business justification"
+      ],
+      "scope": "inputs",
+      "requires_context": [
+        "approval"
+      ]
+    },
+    {
+      "id": "bulk_high_impact_review",
+      "verdict": "LOCK",
+      "tag": "STD",
+      "domains": [
+        "approval",
+        "money"
+      ],
+      "why": "Payroll/financial/access mass changes need prepare -> review -> submit (SAP HCM Mass Change)",
+      "cues": [
+        "payroll",
+        "mass change",
+        "bulk update permissions"
+      ],
+      "safe_reduction": [
+        "Summary of count and impact"
+      ],
+      "sources": [
+        "https://www.sap.com/design-system/hcm/patterns/content-editing/mass-change-pattern/usage"
+      ],
+      "match": [
+        "payroll",
+        "mass change",
+        "bulk update",
+        "update permissions",
+        "bulk payout",
+        "batch payment",
+        "bulk payment",
+        "mass update"
+      ],
+      "and_any": [
+        "review",
+        "summary",
+        "confirm",
+        "submit"
+      ]
+    },
+    {
+      "id": "enterprise_identity",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "cues": [
+        "SSO setup",
+        "role assignment",
+        "offboarding",
+        "access review"
+      ],
+      "safe_reduction": [
+        "Automate via SCIM"
+      ],
+      "must_keep": [
+        "Deprovisioning audit trail",
+        "Access reviews"
+      ],
+      "match": [
+        "sso",
+        "single sign-on",
+        "scim",
+        "role assignment",
+        "assign role",
+        "offboard",
+        "offboarding",
+        "deprovision",
+        "access review"
+      ],
+      "requires_org": [
+        "enterprise",
+        "mid_size"
+      ],
+      "allowed_presets": [
+        "enterprise_ops_console"
+      ]
+    },
+    {
+      "id": "reauth_privileged",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "promoted": true,
+      "cues": [
+        "Verify to view card number",
+        "change phone/email",
+        "reveal"
+      ],
+      "safe_reduction": [
+        "Biometric step-up",
+        "Keep form data after re-auth"
+      ],
+      "sources": [
+        "https://github.com/Sthitapragna-009/Critical_UX/blob/main/skills/money-flows/references/identity-and-access.md"
+      ],
+      "match": [
+        "verify to view",
+        "re-enter password",
+        "re-enter your password",
+        "enter password to continue",
+        "confirm it's you",
+        "confirm it’s you",
+        "show card number",
+        "reveal card",
+        "step-up"
+      ]
+    },
+    {
+      "id": "agent_mandate",
+      "verdict": "LOCK",
+      "tag": "INF",
+      "promoted": true,
+      "why": "AI may prepare an irreversible action; the person confirms above mandate",
+      "cues": [
+        "Asks you first",
+        "spending cap",
+        "mandate"
+      ],
+      "safe_reduction": [
+        "Scoped mandates let low-risk items skip"
+      ],
+      "sources": [
+        "https://github.com/Sthitapragna-009/Critical_UX/blob/main/skills/money-flows/references/agent-payments.md"
+      ],
+      "match": [
+        "asks you first",
+        "spending cap",
+        "agent mandate",
+        "approve agent",
+        "agent wants to pay",
+        "agent request",
+        "ai wants to pay",
+        "agent spending limit"
+      ]
+    },
+    {
+      "id": "ai_content_approval",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "promoted": true,
+      "cues": [
+        "Review draft",
+        "Publish"
+      ],
+      "safe_reduction": [
+        "Keep as review step, not entry"
+      ],
+      "match": [
+        "review draft",
+        "approve draft",
+        "ai-generated",
+        "ai generated",
+        "generated listing",
+        "generated by ai",
+        "publish listing",
+        "review listing",
+        "review before publishing",
+        "check details"
+      ],
+      "gates": "publication"
+    },
+    {
+      "id": "typed_confirm_top_tier",
+      "verdict": "LOCK",
+      "tag": "RES",
+      "why": "Retype-to-confirm cut uninformed installs 51% -> 8%; swipe had no effect (SOUPS 2013)",
+      "cues": [
+        "Type DELETE",
+        "hold to confirm"
+      ],
+      "scope": "Top severity tier only; below it replace with undo",
+      "match": [
+        "type delete",
+        "type the name",
+        "type to confirm",
+        "hold to confirm",
+        "permanently delete",
+        "delete permanently",
+        "cannot be undone",
+        "can't be undone",
+        "can’t be undone",
+        "irreversible"
+      ]
+    },
+    {
+      "id": "clinical_checks",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "health"
+      ],
+      "preset_status": "deferred",
+      "cues": [
+        "two patient identifiers",
+        "unit-locked dose",
+        "severe interaction alert"
+      ],
+      "safe_reduction": [
+        "Tier alerts; delete inconsequential ones"
+      ],
+      "sources": [
+        "https://github.com/Sthitapragna-009/Critical_UX/blob/main/skills/critical-domains/references/clinical.md"
+      ],
+      "match": [
+        "dose",
+        "dosage",
+        "mrn",
+        "medical record number",
+        "allergy",
+        "allergies",
+        "prescription",
+        "prescribe",
+        "medication",
+        "administer",
+        "confirm patient identity",
+        "patient identifier",
+        "two identifiers",
+        "infusion",
+        "blood transfusion"
+      ]
+    },
+    {
+      "id": "driving_lockout",
+      "verdict": "LOCK",
+      "tag": "STD",
+      "domains": [
+        "safety"
+      ],
+      "why": "NHTSA: 2 s single glance, 12 s total task; lock manual text entry while driving",
+      "cues": [
+        "Available when parked",
+        "drive-state gating"
+      ],
+      "safe_reduction": [
+        "Voice with one-turn read-back"
+      ],
+      "sources": [
+        "https://www.transportation.gov/briefing-room/us-dot-releases-guidelines-minimize-vehicle-distractions"
+      ],
+      "match": [
+        "available when parked",
+        "while driving",
+        "drive mode",
+        "parked only",
+        "when vehicle is stopped"
+      ]
+    },
+    {
+      "id": "civic_check_answers",
+      "verdict": "LOCK",
+      "tag": "STD",
+      "preset_status": "deferred",
+      "cues": [
+        "Check your answers",
+        "Declaration",
+        "reference number"
+      ],
+      "safe_reduction": [
+        "Inline change links"
+      ],
+      "match": [
+        "check your answers",
+        "declaration",
+        "i declare"
+      ]
+    },
+    {
+      "id": "commitment_device",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "promoted": true,
+      "cues": [
+        "Turn off block — takes 48h"
+      ],
+      "safe_reduction": [
+        "Instant on, delayed off"
+      ],
+      "match": [
+        "self-exclusion",
+        "self exclusion",
+        "gambling block",
+        "takes 48h",
+        "takes 48 hours",
+        "spending block",
+        "cool-down to turn off"
+      ]
+    },
+    {
+      "id": "escrow_confirmation",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "promoted": true,
+      "domains": [
+        "money"
+      ],
+      "gates": "money",
+      "why": "Buyer confirmation (or a timeout) releases escrowed funds; removing it lets payout happen before the buyer gets the item",
+      "match": [
+        "confirm receipt",
+        "item received",
+        "i received it",
+        "got the item",
+        "release payment",
+        "everything ok",
+        "confirm delivery"
+      ],
+      "safe_reduction": [
+        "Timeout default (e.g. auto-complete after N days)",
+        "One-tap confirm from the delivery notification"
+      ],
+      "must_keep": [
+        "A dispute path until release"
+      ],
+      "scope": "actions_or_name"
+    },
+    {
+      "id": "dispute_entry",
+      "verdict": "LOCK",
+      "tag": "PRAC",
+      "promoted": true,
+      "domains": [
+        "money"
+      ],
+      "why": "Buyers need a way to report a problem before funds are released (C2C/marketplace trust)",
+      "match": [
+        "report a problem",
+        "open dispute",
+        "open a dispute",
+        "raise a dispute",
+        "not as described",
+        "item not received",
+        "request refund"
+      ],
+      "safe_reduction": [
+        "Show it on the receipt-confirmation screen instead of a separate menu"
+      ]
+    },
+    {
+      "id": "recurring_charge_consent",
+      "verdict": "LOCK",
+      "tag": "REG",
+      "domains": [
+        "money"
+      ],
+      "gates": "money",
+      "why": "Recurring charges and trial-to-paid conversion need clear, prior disclosure and consent (RBI e-mandate rules, EU/UK consumer law, US ROSCA)",
+      "match": [
+        "trial ends",
+        "you will be charged",
+        "you'll be charged",
+        "auto-renew",
+        "auto renew",
+        "renews on",
+        "renews automatically",
+        "autopay",
+        "recurring payment",
+        "e-mandate",
+        "mandate",
+        "billed monthly",
+        "billed annually",
+        "cancel anytime before"
+      ],
+      "safe_reduction": [
+        "Show the charge date and amount on the plan screen instead of a separate step",
+        "Send a reminder before the first charge"
+      ],
+      "must_keep": [
+        "Amount, frequency and first charge date visible before consent"
+      ],
+      "required_if_after_has": [
+        "card number",
+        "credit card",
+        "debit card",
+        "cvv",
+        "expiry",
+        "upi",
+        "autopay",
+        "mandate",
+        "bank account",
+        "payment method",
+        "billing"
+      ]
+    }
+  ],
+  "sludge_test": {
+    "order": [
+      "direction",
+      "beneficiary",
+      "asymmetry"
+    ],
+    "direction": "Friction before money/data/health/obligation LEAVES the user's control = safeguard candidate. Friction before the user REGAINS control (cancel, withdraw consent, close account, complain, claim refund) = sludge candidate.",
+    "beneficiary": "If removing the step shifts loss to the user, a third party or a platform counterparty -> protect. If only firm revenue suffers -> remove.",
+    "asymmetry": "If exit takes more steps than entry, the exit path is sludge.",
+    "never_protected": [
+      "Retention offers",
+      "Confirmshaming",
+      "Unequal cancellation"
+    ],
+    "suspicious_reductions": [
+      "Removing friction from credit while keeping it on repayment",
+      "Reducing steps in upsell/add-on flows"
+    ]
+  },
+  "cancel_parity": {
+    "EU": {
+      "level": "hard",
+      "basis": "Consumer Rights Directive Art 11a withdrawal function, applies from 19 Jun 2026 (B2C distance contracts)"
+    },
+    "UK": {
+      "level": "flag",
+      "basis": "DMCCA subscription regulations; draft laid 19 Oct 2026; start 1 Jan 2027 (CMS) or spring 2027 (Arnold & Porter)"
+    },
+    "IN": {
+      "level": "sludge",
+      "basis": "CCPA 2023 dark-patterns guidelines ('subscription trap'); IRDAI ban on pre-ticked add-ons"
+    },
+    "US": {
+      "level": "sludge",
+      "basis": "FTC click-to-cancel rule vacated 8 Jul 2025; ANPRM Mar 2026; ROSCA and state laws still apply"
+    },
+    "other": {
+      "level": "sludge"
+    }
+  },
+  "value_release_principle": "Friction gates the release of value (payout, settlement, publication, money out), not entry. A protected check may move later, be fetched, be tiered, or start with caps – never past the value-release point."
+}

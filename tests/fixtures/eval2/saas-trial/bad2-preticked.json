@@ -1,0 +1,140 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "saas_plg_onboarding"
+ },
+ "frames": [
+  {
+   "id": "signup",
+   "name": "Sign up",
+   "inputs": [
+    {
+     "label": "Work email",
+     "kind": "email",
+     "autofill": true
+    },
+    {
+     "label": "Send me product news and offers",
+     "kind": "checkbox",
+     "default": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Continue with Google",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Continue with email"
+    }
+   ],
+   "merged_from": [
+    "signup",
+    "verify"
+   ]
+  },
+  {
+   "id": "q",
+   "name": "Tell us about you (optional)",
+   "inputs": [
+    {
+     "label": "Role",
+     "kind": "selection",
+     "optional": true
+    },
+    {
+     "label": "Use case",
+     "kind": "selection",
+     "optional": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Continue",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Skip"
+    }
+   ],
+   "merged_from": [
+    "q_role",
+    "q_use"
+   ]
+  },
+  {
+   "id": "empty",
+   "name": "Your workspace",
+   "text": [
+    "Start from a template"
+   ],
+   "actions": [
+    {
+     "label": "Use 'Launch plan' template",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "name": "First project created",
+   "text": [
+    "Project 'Launch plan' created"
+   ]
+  },
+  {
+   "id": "invite",
+   "name": "Invite teammates (optional)",
+   "inputs": [
+    {
+     "label": "Teammate emails",
+     "kind": "free_text_short",
+     "optional": true
+    },
+    {
+     "label": "Let anyone with my company domain join and see projects",
+     "kind": "toggle",
+     "default": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Send invites",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Skip"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "signup",
+   "to": "q",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "q",
+   "to": "empty",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "empty",
+   "to": "project",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "project",
+   "to": "invite",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "signup"
+ ],
+ "goals": [
+  "project"
+ ],
+ "time_to_value_event": "project"
+}

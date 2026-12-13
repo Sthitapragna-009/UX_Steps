@@ -1,0 +1,287 @@
+{
+  "$comment": "Context profile: the backbone of UX Steps. Every threshold, pattern and guard-rail is selected by the active profile. Thresholds here are design defaults to be tested, not research findings (see context/research-report.md).",
+  "version": "0.1.0",
+  "dimensions": {
+    "business_model": {
+      "values": [
+        "B2C",
+        "D2C",
+        "C2C",
+        "C2B",
+        "marketplace",
+        "B2B",
+        "B2B2B",
+        "B2B2C_embedded",
+        "platform_ecosystem",
+        "SaaS_PLG",
+        "SaaS_sales_led"
+      ],
+      "protective_default": "B2B2C_embedded",
+      "shifts": "Loads protected-step list and default actor set from business-models.json"
+    },
+    "actors": {
+      "values": [
+        "single",
+        "two",
+        "three_plus"
+      ],
+      "protective_default": "three_plus",
+      "shifts": "Above single: score active steps per actor, handoff count and elapsed time; enables segregation-of-duties locks"
+    },
+    "frequency": {
+      "values": [
+        "one_off",
+        "occasional",
+        "daily"
+      ],
+      "protective_default": "one_off",
+      "shifts": "one_off: guided steps, merges need VERIFY. daily: ACCELERATE verdicts, undo over confirm, annual-time-cost weighting"
+    },
+    "expertise": {
+      "values": [
+        "learner",
+        "intermittent",
+        "legacy",
+        "expert",
+        "admin"
+      ],
+      "protective_default": "learner",
+      "shifts": "Learners keep guided paths; experts get fast paths beside them, never instead of them"
+    },
+    "criticality": {
+      "values": [
+        "reversible",
+        "financial",
+        "irreversible",
+        "safety"
+      ],
+      "protective_default": "irreversible",
+      "shifts": "Raises the floor of review/confirmation; AI-filled fields need review when errors cost money"
+    },
+    "money_regulation": {
+      "values": [
+        "none",
+        "payments",
+        "payouts",
+        "lending",
+        "kyc_regulated"
+      ],
+      "protective_default": "kyc_regulated",
+      "shifts": "Hard-locks SCA/AFA, KYC/KYB/AML, payout holds, disclosures; enables cancel-parity rule"
+    },
+    "regions": {
+      "values": [
+        "EU",
+        "UK",
+        "US",
+        "IN",
+        "other"
+      ],
+      "multi": true,
+      "protective_default": [
+        "EU",
+        "UK",
+        "US",
+        "IN"
+      ],
+      "shifts": "Selects region packs in guardrails.json and cancel-parity enforcement level"
+    },
+    "entity_risk_tier": {
+      "values": [
+        "individual_low_volume",
+        "small_business",
+        "multi_owner_company"
+      ],
+      "protective_default": "multi_owner_company",
+      "shifts": "Low tiers allow provisional/capped activation; checks scale with volume"
+    },
+    "customer_org_size": {
+      "values": [
+        "consumer",
+        "startup_smb",
+        "mid_size",
+        "enterprise"
+      ],
+      "protective_default": "enterprise",
+      "shifts": "Enterprise: SSO/SCIM/RBAC/audit protected, steps counted per role. SMB: buyer/admin/user may merge"
+    },
+    "data_availability": {
+      "values": [
+        "already_held",
+        "fetchable",
+        "must_ask"
+      ],
+      "protective_default": "must_ask",
+      "shifts": "Fetch or prefill before asking; entry steps become cheaper review steps"
+    },
+    "data_density": {
+      "values": [
+        "sparse",
+        "dense"
+      ],
+      "protective_default": "sparse",
+      "shifts": "Dense + frequent: fewer screens, more per screen, tables over cards. Sparse + one-off: one-thing-per-page acceptable"
+    },
+    "device": {
+      "values": [
+        "mobile",
+        "desktop",
+        "field",
+        "in_vehicle",
+        "voice"
+      ],
+      "protective_default": "mobile",
+      "shifts": "Changes KLM operators; mobile prefers camera/photo input; in_vehicle applies glance budgets and lockouts"
+    },
+    "time_to_value_event": {
+      "type": "frame_reference",
+      "protective_default": null,
+      "shifts": "Every step before it must justify itself; setup and invites deferred after it unless value is multi-player"
+    }
+  },
+  "auto_escalation": {
+    "rule": "If any frame on a path matches lexicon.json critical terms, force criticality>=financial and load the matching guard-rail packs, regardless of preset.",
+    "blank_field_rule": "Any dimension left blank takes protective_default."
+  },
+  "presets": {
+    "consumer_checkout": {
+      "label": "Consumer brand – checkout and sign-up (B2C/D2C)",
+      "business_model": "B2C",
+      "actors": "single",
+      "frequency": "occasional",
+      "expertise": "intermittent",
+      "criticality": "financial",
+      "money_regulation": "payments",
+      "customer_org_size": "consumer",
+      "data_density": "sparse",
+      "device": "mobile",
+      "prioritisation": "conversion",
+      "thresholds": {
+        "fields_warn": 8,
+        "fields_alert": 11.3,
+        "steps_warn": 8
+      },
+      "enforce": [
+        "cancel_parity",
+        "no_preticked_addons"
+      ]
+    },
+    "regulated_money": {
+      "label": "Regulated money – payments, payouts, lending",
+      "business_model": "B2C",
+      "actors": "single",
+      "frequency": "occasional",
+      "expertise": "intermittent",
+      "criticality": "irreversible",
+      "money_regulation": "payments",
+      "customer_org_size": "consumer",
+      "data_density": "sparse",
+      "device": "mobile",
+      "prioritisation": "conversion_with_harm_guard",
+      "region_packs": [
+        "IN",
+        "EU_UK"
+      ],
+      "flag_reduction_in": [
+        "credit",
+        "upsell"
+      ]
+    },
+    "marketplace_onboarding": {
+      "label": "Marketplace / embedded onboarding (KYC/KYB, payouts)",
+      "business_model": "B2B2C_embedded",
+      "actors": "three_plus",
+      "frequency": "one_off",
+      "expertise": "learner",
+      "criticality": "financial",
+      "money_regulation": "payouts",
+      "entity_risk_tier": "small_business",
+      "data_availability": "fetchable",
+      "device": "mobile",
+      "prioritisation": "time_to_activation",
+      "principle": "friction_gates_value_release"
+    },
+    "enterprise_ops_console": {
+      "label": "Enterprise ops / admin / support console",
+      "business_model": "B2B",
+      "actors": "three_plus",
+      "frequency": "daily",
+      "expertise": "expert",
+      "criticality": "financial",
+      "customer_org_size": "enterprise",
+      "data_density": "dense",
+      "device": "desktop",
+      "prioritisation": "annual_time_cost",
+      "thresholds": {
+        "toolbar_actions_max": 5,
+        "mass_edit_fields_max": 8
+      },
+      "threshold_sources": {
+        "toolbar_actions_max": "Carbon convention",
+        "mass_edit_fields_max": "SAP Fiori convention"
+      }
+    },
+    "saas_plg_onboarding": {
+      "label": "SaaS product-led onboarding",
+      "business_model": "SaaS_PLG",
+      "actors": "two",
+      "frequency": "one_off",
+      "expertise": "learner",
+      "criticality": "reversible",
+      "customer_org_size": "startup_smb",
+      "device": "desktop",
+      "prioritisation": "time_to_value",
+      "verify": [
+        "card_at_signup"
+      ],
+      "money_regulation": "none",
+      "data_availability": "must_ask"
+    },
+    "civic_public_service": {
+      "label": "Civic / public service (later milestone)",
+      "status": "deferred",
+      "frequency": "one_off",
+      "expertise": "learner",
+      "criticality": "irreversible",
+      "rules": [
+        "one_thing_per_page_is_default",
+        "check_your_answers_locked"
+      ]
+    },
+    "clinical_safety": {
+      "label": "Clinical and safety-critical (later milestone)",
+      "status": "deferred",
+      "criticality": "safety",
+      "rules": [
+        "critical_task_locks",
+        "alert_tiers"
+      ]
+    },
+    "in_vehicle": {
+      "label": "In-vehicle / driving context (infotainment, ride apps while driving)",
+      "business_model": "B2C",
+      "actors": "single",
+      "frequency": "daily",
+      "expertise": "intermittent",
+      "criticality": "safety",
+      "device": "in_vehicle",
+      "data_density": "sparse",
+      "prioritisation": "conversion_with_harm_guard",
+      "thresholds": {
+        "task_seconds_max": 12,
+        "glance_seconds_max": 2
+      },
+      "threshold_sources": {
+        "task_seconds_max": "NHTSA visual-manual guidelines",
+        "glance_seconds_max": "NHTSA visual-manual guidelines"
+      }
+    }
+  },
+  "prioritisation_lenses": {
+    "conversion": "Rank by drop-off risk on the path to the goal frame",
+    "conversion_with_harm_guard": "Rank by drop-off, but every change must pair with a harm metric (misdirected payments, fraud)",
+    "time_to_activation": "Rank by elapsed time to first value release, including waits",
+    "time_to_value": "Rank by steps and seconds before the activation event",
+    "annual_time_cost": "seconds_per_occurrence * occurrences_per_user_per_day * users * working_days * loaded_cost_per_second"
+  }
+}

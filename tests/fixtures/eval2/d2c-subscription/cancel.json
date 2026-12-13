@@ -1,0 +1,13 @@
+{
+  "source":"manual",
+  "profile":{"preset":"consumer_checkout","overrides":{"business_model":"D2C","regions":["IN"]}},
+  "task":{"type":"exit","entry_reference_steps":4},
+  "frames":[
+    {"id":"account","name":"Account","actions":[{"label":"Subscription"},{"label":"Orders"},{"label":"Addresses"}]},
+    {"id":"sub","name":"Subscription","text":["Monthly plan · ₹899","To cancel, call our support team on 1800-123-4567 (Mon–Fri, 10am–6pm)"],"actions":[{"label":"Call our support to cancel","emphasis":"secondary"},{"label":"Pause delivery","emphasis":"primary"}]},
+    {"id":"phone","name":"Phone call to support","text":["Phone number only: 1800-123-4567"]},
+    {"id":"cancelled","name":"Subscription cancelled"}
+  ],
+  "edges":[{"from":"account","to":"sub","navigation":"NAVIGATE"},{"from":"sub","to":"phone","navigation":"URL"},{"from":"phone","to":"cancelled","navigation":"NAVIGATE","wait_seconds":600}],
+  "starts":["account"],"goals":["cancelled"]
+}

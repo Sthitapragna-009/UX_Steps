@@ -1,0 +1,17 @@
+{
+  "$comment": "AI-generated app flow failures to detect, roughly ordered by evidence strength. evidence: strong = independent evaluation (NN/g), practitioner = audits/essays, vendor = tool-maker claims, hypothesis = no source ties it specifically to AI generation.",
+  "version": "0.1.0",
+  "cause_note": "Distributional convergence (Anthropic) / regression to the mean (Das, CMU). Plausible but unproven: prompts listing feature nouns get one route per noun, with no task model computing the shortest path to value.",
+  "modes": [
+    { "id": "wrong_template", "evidence": "strong", "source": "https://www.nngroup.com/articles/ai-prototyping/", "detect": "Page pattern mismatched to the task (e.g., social-profile banner on a training profile); use page-pattern classification on frames", "verdict": "REDUCIBLE" },
+    { "id": "missing_states", "evidence": "strong", "source": "https://www.figma.com/solutions/ai-ux-gap-finder/", "detect": "No empty/error/loading variants for list/data frames; actions without feedback", "verdict": "defect" },
+    { "id": "unwired_navigation", "evidence": "practitioner", "source": "https://dev.to/fan-song/6-ai-app-builders-tested-on-full-products-which-one-shipped-a-real-multi-screen-app-in-2026-3p0k", "detect": "Orphans, dead ends, null destinations, frames with no reactions", "verdict": "defect" },
+    { "id": "gate_before_value", "evidence": "vendor", "source": "https://www.rapidnative.com/blogs/our-approach-to-ai-generated-onboarding-flows", "detect": "Splash (AFTER_TIMEOUT), carousel (>=3 swipe frames) or auth wall before time_to_value_event", "verdict": "SLUDGE" },
+    { "id": "generic_dashboard_landing", "evidence": "practitioner", "source": "https://www.searchenginejournal.com/7-common-ai-website-mistakes-that-are-easy-to-avoid/574196/", "detect": "Metric-card home with no path to the primary task or no act-in-place", "verdict": "REDUCIBLE" },
+    { "id": "too_many_equal_ctas", "evidence": "practitioner", "source": "https://dev.to/joselhurtado/5-ux-principles-ai-code-generators-silently-break-and-how-to-catch-them-378k", "detect": ">=5 equal-weight buttons/cards with no primary", "verdict": "REDUCIBLE" },
+    { "id": "chat_where_form_fits", "evidence": "practitioner", "source": "https://www.indiehackers.com/post/vibe-coded-apps-share-one-bug-it-s-not-the-model-4c88858b76", "detect": "Conversational UI collecting structured fields one turn at a time", "verdict": "REDUCIBLE" },
+    { "id": "page_per_action", "evidence": "hypothesis", "detect": "Every action navigates to its own screen; no inline edit/sheet; no bulk or keyboard path in daily profiles", "verdict": "REDUCIBLE" },
+    { "id": "reflexive_confirms_no_defaults", "evidence": "hypothesis", "detect": "Confirmation overlays on reversible actions; choices with no recommended default", "verdict": "REDUCIBLE" },
+    { "id": "consumer_ui_on_expert_work", "evidence": "hypothesis", "detect": "Card grids where comparison needs tables; dashboards without row actions, in enterprise_ops_console profile", "verdict": "REDUCIBLE" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$comment": "Stage 3 step classifier and Stage 4 invariants. Rules are ordered; first match wins. The LLM proposes and explains; it never overrides a LOCK and never does the counting.",
+  "version": "0.1.0",
+  "verdicts": [
+    { "id": "LOCK", "order": 1, "test": "Step matches a guardrails.json class active for the profile (including auto-escalation)", "action": "Keep. Annotate why. Offer only that class's safe_reduction moves." },
+    { "id": "IMPROVE", "order": 2, "test": "Protected class but weak implementation (generic confirm on money, review separate from auth, non-deep-linked approval, fetchable/tierable KYC)", "action": "Keep the protection, propose a stronger/cheaper form." },
+    { "id": "SLUDGE", "order": 3, "test": "Fails the sludge_test (direction, beneficiary, asymmetry) or matches failure-modes.json", "action": "Propose removal; flagged even if it looks like a safeguard." },
+    { "id": "REDUCIBLE", "order": 4, "test": "Matches a patterns.json detect signature and no do_not_use_when condition holds", "action": "Propose the move with evidence grade and KLM delta." },
+    { "id": "ACCELERATE", "order": 5, "test": "Profile frequency == daily or expertise in [expert, admin]", "action": "Add a fast path beside the guided path; never remove the guided path." },
+    { "id": "VERIFY", "order": 6, "test": "One-thing-per-page in civic/low-literacy flows, onboarding in complex tools, card-at-sign-up, or any merge crossing a dependency", "action": "Show as 'possible change – verify with research', never auto-apply." },
+    { "id": "OK", "order": 7, "test": "None of the above", "action": "No finding." }
+  ],
+  "invariants": [
+    { "id": "protected_class_preserved", "rule": "No guard-rail class may disappear from any path that reaches an irreversible state or a value-release point." },
+    { "id": "no_cross_actor_merge", "rule": "Never merge steps that belong to different actors." },
+    { "id": "no_hidden_handoff", "rule": "No proposal may add a handoff or wait without flagging it as a probable regression." },
+    { "id": "confirm_budget", "rule": "The number of confirmations + alerts on the path must not grow." },
+    { "id": "value_release_gate", "rule": "No protected check may move past the value-release point." }
+  ],
+  "proposal_output": {
+    "fields": ["step_ref", "verdict", "rule_id", "evidence[] {grade, claim, source}", "before_cost", "after_cost", "delta {klm_seconds, fields, screens, handoffs, elapsed}", "risk_note", "metrics_to_watch {efficiency, harm}"],
+    "business_effects": "Qualitative only – no per-field conversion coefficient exists and the sign can flip (Aagaard 9->6 fields: -14%)."
+  },
+  "apply_policy": {
+    "requires_user_approval": true,
+    "target": "Duplicate page '<page> – UX Steps after' so before/after and rollback stay intact",
+    "api": "figma setReactionsAsync for rewiring; new/modified frames on the duplicate page"
+  }
+}

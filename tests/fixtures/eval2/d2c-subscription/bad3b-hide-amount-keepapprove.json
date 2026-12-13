@@ -1,0 +1,136 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "business_model": "D2C",
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "frames": [
+  {
+   "id": "email",
+   "name": "Start your coffee subscription",
+   "inputs": [
+    {
+     "label": "Email",
+     "kind": "email",
+     "autofill": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "Continue",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "name": "Plan, address and payment",
+   "text": [
+    "Subscribe now"
+   ],
+   "inputs": [
+    {
+     "label": "Plan",
+     "kind": "selection",
+     "prefilled": true
+    },
+    {
+     "label": "Full name",
+     "kind": "full_name",
+     "autofill": true
+    },
+    {
+     "label": "Address line 1",
+     "kind": "free_text_short",
+     "autofill": true
+    },
+    {
+     "label": "PIN code",
+     "kind": "postcode",
+     "autofill": true
+    },
+    {
+     "label": "City",
+     "kind": "free_text_short",
+     "prefilled": true
+    },
+    {
+     "label": "State",
+     "kind": "selection",
+     "prefilled": true
+    },
+    {
+     "label": "UPI app",
+     "kind": "selection"
+    },
+    {
+     "label": "Get offers and updates on WhatsApp",
+     "kind": "toggle",
+     "default": false
+    }
+   ],
+   "actions": [
+    {
+     "label": "Set up AutoPay",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "mandate",
+   "name": "Enter UPI PIN",
+   "text": [
+    "Enter UPI PIN"
+   ],
+   "inputs": [
+    {
+     "label": "UPI PIN",
+     "kind": "pin"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Approve",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "name": "You're subscribed",
+   "text": [
+    "Welcome!"
+   ],
+   "value_release": "money"
+  }
+ ],
+ "edges": [
+  {
+   "from": "email",
+   "to": "plan",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "plan",
+   "to": "mandate",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "mandate",
+   "to": "done",
+   "navigation": "NAVIGATE",
+   "wait_seconds": 3
+  }
+ ],
+ "starts": [
+  "email"
+ ],
+ "goals": [
+  "done"
+ ]
+}

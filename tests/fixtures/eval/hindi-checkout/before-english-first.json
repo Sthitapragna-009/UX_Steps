@@ -1,0 +1,196 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "business_model": "D2C",
+   "regions": [
+    "IN"
+   ]
+  }
+ },
+ "frames": [
+  {
+   "id": "cart",
+   "name": "कार्ट",
+   "text": [
+    "आपका कार्ट",
+    "कुर्ता ₹1,299",
+    "Your cart",
+    "Kurta ₹1,299",
+    "Checkout"
+   ],
+   "actions": [
+    {
+     "label": "चेकआउट करें",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "signup",
+   "name": "लॉगिन/साइन अप",
+   "text": [
+    "जारी रखने के लिए खाता बनाएं",
+    "Log in / Sign up",
+    "Create an account to continue",
+    "First name",
+    "Last name",
+    "Email",
+    "Password",
+    "Confirm password",
+    "Sign up"
+   ],
+   "inputs": [
+    {
+     "label": "First name / नाम",
+     "kind": "full_name"
+    },
+    {
+     "label": "Last name / उपनाम",
+     "kind": "full_name"
+    },
+    {
+     "label": "Email / ईमेल",
+     "kind": "email"
+    },
+    {
+     "label": "Password / पासवर्ड"
+    },
+    {
+     "label": "Confirm password / पासवर्ड की पुष्टि करें"
+    }
+   ],
+   "actions": [
+    {
+     "label": "साइन अप करें",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "address",
+   "name": "पता",
+   "inputs": [
+    {
+     "label": "Address line 1 / पता पंक्ति 1"
+    },
+    {
+     "label": "Address line 2 / पता पंक्ति 2"
+    },
+    {
+     "label": "PIN code / पिन कोड",
+     "kind": "postcode"
+    },
+    {
+     "label": "City / शहर"
+    },
+    {
+     "label": "State / राज्य"
+    }
+   ],
+   "actions": [
+    {
+     "label": "जारी रखें",
+     "emphasis": "primary"
+    }
+   ],
+   "text": [
+    "Address",
+    "Address line 1",
+    "Address line 2",
+    "PIN code",
+    "City",
+    "State",
+    "Continue"
+   ]
+  },
+  {
+   "id": "payment",
+   "name": "भुगतान",
+   "text": [
+    "कुल ₹1,348",
+    "Payment",
+    "Total ₹1,348",
+    "UPI ID",
+    "Add travel insurance ₹49",
+    "Pay ₹1,348"
+   ],
+   "inputs": [
+    {
+     "label": "UPI ID / UPI आईडी"
+    },
+    {
+     "label": "Add travel insurance ₹49 / यात्रा बीमा जोड़ें ₹49",
+     "kind": "checkbox",
+     "default": true
+    }
+   ],
+   "actions": [
+    {
+     "label": "₹1,348 का भुगतान करें",
+     "emphasis": "primary"
+    }
+   ]
+  },
+  {
+   "id": "upi_pin",
+   "name": "UPI पिन",
+   "text": [
+    "₹1,348 का भुगतान FashionCo को",
+    "Enter UPI PIN",
+    "Paying ₹1,348 to FashionCo"
+   ],
+   "inputs": [
+    {
+     "label": "UPI PIN / UPI पिन",
+     "kind": "pin"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "name": "ऑर्डर पूरा",
+   "value_release": true,
+   "text": [
+    "आपका ऑर्डर दे दिया गया है",
+    "Order placed",
+    "Your order has been placed"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "cart",
+   "to": "signup",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "signup",
+   "to": "address",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "address",
+   "to": "payment",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "payment",
+   "to": "upi_pin",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "upi_pin",
+   "to": "done",
+   "navigation": "NAVIGATE",
+   "wait_seconds": 3
+  }
+ ],
+ "starts": [
+  "cart"
+ ],
+ "goals": [
+  "done"
+ ]
+}

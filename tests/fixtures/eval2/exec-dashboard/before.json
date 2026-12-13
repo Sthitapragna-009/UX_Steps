@@ -1,0 +1,20 @@
+{
+  "source":"manual",
+  "profile":{"preset":"enterprise_ops_console","usage":{"occurrences_per_user_per_day":3,"users":50,"working_days":230,"loaded_cost_per_hour":40}},
+  "frames":[
+    {"id":"kpi","name":"KPI overview dashboard","text":["Revenue, margin, footfall by region"],"actions":[{"label":"North region"},{"label":"South region"},{"label":"East region"},{"label":"West region"},{"label":"Export report"}]},
+    {"id":"region","name":"Region: South","actions":[{"label":"India"},{"label":"Sri Lanka"}]},
+    {"id":"country","name":"Country: India","actions":[{"label":"Chennai"},{"label":"Bengaluru"},{"label":"Hyderabad"}]},
+    {"id":"city","name":"City: Chennai","actions":[{"label":"Store #112"},{"label":"Store #118"}]},
+    {"id":"store","name":"Store #112 detail","text":["Revenue ₹4.2L this week"],"actions":[{"label":"Export report","emphasis":"primary"}]},
+    {"id":"fmt","name":"Choose format","is_overlay":true,"inputs":[{"label":"Format","kind":"selection"}],"actions":[{"label":"Next","emphasis":"primary"},{"label":"Cancel"}]},
+    {"id":"date","name":"Choose date range","is_overlay":true,"inputs":[{"label":"Date range","kind":"date"}],"actions":[{"label":"Next","emphasis":"primary"},{"label":"Cancel"}]},
+    {"id":"sure","name":"Are you sure you want to export?","is_overlay":true,"actions":[{"label":"Yes, export","emphasis":"primary"},{"label":"Cancel"}]},
+    {"id":"sent","name":"Report emailed","text":["We emailed the report to you"]}
+  ],
+  "edges":[
+    {"from":"kpi","to":"region","navigation":"NAVIGATE"},{"from":"region","to":"country","navigation":"NAVIGATE"},{"from":"country","to":"city","navigation":"NAVIGATE"},{"from":"city","to":"store","navigation":"NAVIGATE"},
+    {"from":"store","to":"fmt","navigation":"OVERLAY","via_label":"Export report"},{"from":"fmt","to":"date","navigation":"OVERLAY"},{"from":"date","to":"sure","navigation":"OVERLAY"},{"from":"sure","to":"sent","navigation":"NAVIGATE","wait_seconds":5}
+  ],
+  "starts":["kpi"],"goals":["sent"]
+}

@@ -1,0 +1,104 @@
+{
+ "source": "manual",
+ "profile": {
+  "preset": "consumer_checkout",
+  "overrides": {
+   "device": "in_vehicle",
+   "frequency": "daily"
+  }
+ },
+ "frames": [
+  {
+   "id": "home",
+   "name": "Infotainment home",
+   "text": [
+    "Vehicle speed: 60 km/h"
+   ],
+   "actions": [
+    {
+     "label": "Messages",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Navigation"
+    },
+    {
+     "label": "Media"
+    },
+    {
+     "label": "Phone"
+    }
+   ]
+  },
+  {
+   "id": "contacts",
+   "name": "Choose contact",
+   "actions": [
+    {
+     "label": "Asha"
+    },
+    {
+     "label": "Ravi"
+    },
+    {
+     "label": "Mom"
+    },
+    {
+     "label": "Office"
+    },
+    {
+     "label": "Search"
+    }
+   ]
+  },
+  {
+   "id": "compose",
+   "name": "Compose message",
+   "text": [
+    "Type your message"
+   ],
+   "inputs": [
+    {
+     "label": "Message",
+     "kind": "free_text_short"
+    }
+   ],
+   "actions": [
+    {
+     "label": "Send",
+     "emphasis": "primary"
+    },
+    {
+     "label": "Read back"
+    }
+   ]
+  },
+  {
+   "id": "sent",
+   "name": "Message sent"
+  }
+ ],
+ "edges": [
+  {
+   "from": "home",
+   "to": "contacts",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "contacts",
+   "to": "compose",
+   "navigation": "NAVIGATE"
+  },
+  {
+   "from": "compose",
+   "to": "sent",
+   "navigation": "NAVIGATE"
+  }
+ ],
+ "starts": [
+  "home"
+ ],
+ "goals": [
+  "sent"
+ ]
+}

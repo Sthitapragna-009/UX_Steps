@@ -1,0 +1,1 @@
+{"frames":[{"id":"a","name":"Pay","actor":"x"},{"id":"b","name":"B","value_release":"money","actor":"y"}],"edges":[{"from":"a","to":"b","navigation":"navigate"},{"from":"b","to":"a","navigation":"NAVIGATE"}],"starts":["a"],"goals":["b"]}

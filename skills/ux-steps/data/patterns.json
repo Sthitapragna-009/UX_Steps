@@ -1,0 +1,844 @@
+{
+  "$comment": "Step-reduction move library. Evidence grade: I = independent research, V = vendor/consortium-reported (directional only), R = regulation, D = design-system convention, H = hypothesis/inference. A move is proposed only when its detection signature matches AND none of its do_not_use_when conditions hold for the active profile.",
+  "version": "0.1.0",
+  "patterns": [
+    {
+      "id": "single_full_name",
+      "family": "input",
+      "contexts": [
+        "consumer_checkout",
+        "saas_plg_onboarding"
+      ],
+      "removes": "1 field + parsing decision",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "42% typed full name into 'First name'; 4% hesitated with one field",
+          "source": "https://baymard.com/research-articles/checkout-flow-average-form-fields"
+        }
+      ],
+      "detect": "Adjacent inputs named/labelled First name + Last name",
+      "do_not_use_when": [
+        "KYC or passport/airline/bank account-holder matching needs given and family names"
+      ]
+    },
+    {
+      "id": "postcode_autodetect",
+      "family": "input",
+      "contexts": [
+        "consumer_checkout",
+        "marketplace_onboarding"
+      ],
+      "removes": "City + State fields",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "60% of sites don't; manual fallback mandatory",
+          "source": "https://baymard.com/blog/zip-code-auto-detection"
+        }
+      ],
+      "detect": "Typed City/State inputs on the same screen as a postcode/PIN/ZIP input",
+      "do_not_use_when": [
+        "No manual fallback",
+        "Code maps to several localities without a picker"
+      ]
+    },
+    {
+      "id": "address_lookup",
+      "family": "input",
+      "contexts": [
+        "consumer_checkout"
+      ],
+      "removes": "~3–5 fields of typing",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "9% of manually typed addresses had typos",
+          "source": "https://baymard.com/research-articles/automatic-address-lookup"
+        }
+      ],
+      "detect": "Full manual address block with no lookup",
+      "do_not_use_when": [
+        "Proposal collapses address into one field – keep all fields visible"
+      ]
+    },
+    {
+      "id": "billing_equals_shipping",
+      "family": "input",
+      "contexts": [
+        "consumer_checkout"
+      ],
+      "removes": "Billing address block",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "24% of sites assume different addresses",
+          "source": "https://baymard.com/research-articles/checkout-flow-average-form-fields"
+        }
+      ],
+      "detect": "Billing address block visible by default",
+      "do_not_use_when": [
+        "Gifting flow",
+        "B2B purchase"
+      ]
+    },
+    {
+      "id": "hide_rare_fields",
+      "family": "input",
+      "contexts": [
+        "consumer_checkout"
+      ],
+      "removes": "Address line 2, coupon, company",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "30% paused at Address Line 2",
+          "source": "https://baymard.com/research-articles/checkout-flow-average-form-fields"
+        },
+        {
+          "grade": "I",
+          "claim": "Expedia reportedly +$12M/yr by removing one confusing optional field",
+          "source": "https://flowingdata.com/2010/11/05/simple-analysis-makes-expedia-extra-12m"
+        }
+      ],
+      "detect": "Visible Line 2 / coupon / company / fax inputs",
+      "do_not_use_when": [
+        "Field is needed by most of this flow's users"
+      ]
+    },
+    {
+      "id": "autocomplete_tokens",
+      "family": "input",
+      "contexts": [
+        "all"
+      ],
+      "removes": "Typing in recognised fields",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "web.dev autofill guidance",
+          "source": "https://web.dev/learn/forms/autofill"
+        }
+      ],
+      "detect": "Inputs without a semantic type annotation (name/email/tel/postal-code/cc-number)",
+      "do_not_use_when": [
+        "Value differs every time and must not be stored"
+      ]
+    },
+    {
+      "id": "otp_autofill",
+      "family": "input",
+      "contexts": [
+        "all"
+      ],
+      "removes": "App switch + digit entry",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "SMS Retriever needs zero taps",
+          "source": "https://developers.google.com/identity/sms-retriever/choose-an-api"
+        }
+      ],
+      "detect": "Single-digit OTP boxes with no paste/autofill affordance",
+      "do_not_use_when": [
+        "Proposal would remove the OTP factor itself – autofill removes typing, not the factor"
+      ]
+    },
+    {
+      "id": "passkeys_default",
+      "family": "auth",
+      "contexts": [
+        "all"
+      ],
+      "removes": "Password typing, reset loops",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "93% vs 78% sign-in success, 2.8x faster (FIDO Passkey Index Oct 2026)",
+          "source": "https://fidoalliance.org/wp-content/uploads/2026/10/Passkey-Index-October-2026.pdf"
+        },
+        {
+          "grade": "I",
+          "claim": "Up to 19% checkout abandonment from password resets",
+          "source": "https://baymard.com/research-articles/password-requirements-and-password-reset"
+        }
+      ],
+      "detect": "Password-only sign-in",
+      "do_not_use_when": [
+        "Passkey would be the only path with no recovery or older-device fallback"
+      ]
+    },
+    {
+      "id": "federated_signin",
+      "family": "auth",
+      "contexts": [
+        "consumer_checkout",
+        "saas_plg_onboarding"
+      ],
+      "removes": "Sign-up form, email verification",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Pinterest +126% Android sign-ups with One Tap",
+          "source": "https://developers.google.com/identity/sign-in/case-studies/pinterest"
+        }
+      ],
+      "detect": "Sign-up form with >=4 fields and no federated option",
+      "do_not_use_when": [
+        "As the only option",
+        "KYC needs identity beyond email"
+      ]
+    },
+    {
+      "id": "remove_confirm_password",
+      "family": "input",
+      "contexts": [
+        "all"
+      ],
+      "removes": "1 field",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "+56.3% form conversion on one site",
+          "source": "https://www.zuko.io/blog/should-you-use-confirm-password-on-your-forms-and-websites-case-study"
+        }
+      ],
+      "detect": "Password + confirm-password pair",
+      "replace_with": "Show/hide toggle",
+      "do_not_use_when": []
+    },
+    {
+      "id": "remove_confirm_email",
+      "family": "input",
+      "contexts": [
+        "all"
+      ],
+      "removes": "1 field",
+      "contested": true,
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "Baymard: confirm email, not password",
+          "source": "https://baymard.com/blog/confirm-email-not-password"
+        },
+        {
+          "grade": "I",
+          "claim": "web.dev: send a verification code instead",
+          "source": "https://web.dev/articles/sign-up-form-best-practices"
+        }
+      ],
+      "detect": "Email + confirm-email pair",
+      "do_not_use_when": [
+        "Email is unverified yet becomes the sole recovery/receipt channel"
+      ]
+    },
+    {
+      "id": "guest_checkout",
+      "family": "flow",
+      "contexts": [
+        "consumer_checkout"
+      ],
+      "removes": "Account creation before purchase",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "18% abandoned over forced account creation",
+          "source": "https://baymard.com/blog/current-state-of-checkout-UX"
+        }
+      ],
+      "detect": "Sign-in/Create account is primary; guest is a link or absent",
+      "do_not_use_when": [
+        "Regulated product needs verified identity first"
+      ]
+    },
+    {
+      "id": "delay_account_creation",
+      "family": "flow",
+      "contexts": [
+        "consumer_checkout",
+        "saas_plg_onboarding"
+      ],
+      "removes": "Auth wall before first value",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "84% of sites don't delay account creation",
+          "source": "https://baymard.com/research-articles/delayed-account-creation"
+        }
+      ],
+      "detect": "Auth wall frame precedes the time_to_value_event frame",
+      "do_not_use_when": [
+        "Value inherently requires identity (banking, health records)"
+      ]
+    },
+    {
+      "id": "express_wallet",
+      "family": "flow",
+      "contexts": [
+        "consumer_checkout"
+      ],
+      "removes": "Address, card, contact for returning users",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Shop Pay 'up to +50%' (Shopify-commissioned)",
+          "source": "https://www.shopify.com/blog/shop-pay"
+        }
+      ],
+      "detect": "Returning-user path re-asks saved data",
+      "do_not_use_when": [
+        "Impulse-risk contexts (gambling, credit)",
+        "Would bypass required SCA/AFA"
+      ]
+    },
+    {
+      "id": "upi_intent",
+      "family": "flow",
+      "contexts": [
+        "regulated_money"
+      ],
+      "regions": [
+        "IN"
+      ],
+      "removes": "VPA typing, app switch",
+      "evidence": [
+        {
+          "grade": "R",
+          "claim": "UPI Collect deprecated for P2M from 28 Feb 2026 (via Razorpay/Cashfree docs)",
+          "source": "https://razorpay.com/docs/announcements/upi-collect-migration/recurring-payments/s2s-integration?preferred-country=IN"
+        }
+      ],
+      "detect": "Typed UPI ID field on a mobile payment screen",
+      "do_not_use_when": [
+        "Proposal touches the UPI PIN step – it is the regulated second factor"
+      ]
+    },
+    {
+      "id": "undo_not_confirm",
+      "family": "flow",
+      "contexts": [
+        "all"
+      ],
+      "removes": "Confirmation modal",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "Routine confirmations get clicked through by habit",
+          "source": "https://www.nngroup.com/articles/confirmation-dialog/"
+        }
+      ],
+      "detect": "'Are you sure?' overlay on archive/remove/mark-read/hide",
+      "do_not_use_when": [
+        "Irreversible",
+        "Money-moving",
+        "Sending a message externally",
+        "Account deletion",
+        "Billing change"
+      ]
+    },
+    {
+      "id": "skip_onboarding_carousel",
+      "family": "flow",
+      "contexts": [
+        "consumer_checkout",
+        "saas_plg_onboarding"
+      ],
+      "removes": "3–5 first-launch screens",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "Tutorial readers rated ease 4.92 vs 5.49, no success gain",
+          "source": "https://www.nngroup.com/articles/mobile-tutorials/"
+        }
+      ],
+      "detect": ">=3 consecutive swipe/Next frames before the home frame; AFTER_TIMEOUT splash",
+      "do_not_use_when": [
+        "Non-standard gestures",
+        "Genuinely new concepts",
+        "Complex role-based tools",
+        "Legally required disclosures"
+      ]
+    },
+    {
+      "id": "jit_permissions_defaults",
+      "family": "decision",
+      "contexts": [
+        "all"
+      ],
+      "removes": "Up-front setup questions and permission prompts",
+      "evidence": [
+        {
+          "grade": "D",
+          "claim": "Apple HIG onboarding/launch guidance",
+          "source": "https://developer.apple.com/design/human-interface-guidelines/onboarding"
+        }
+      ],
+      "detect": "Locale/units/permission prompts on launch frames",
+      "do_not_use_when": [
+        "Value is consequential and the device default is only a guess",
+        "Permission is essential to first use"
+      ]
+    },
+    {
+      "id": "inline_edit",
+      "family": "flow",
+      "contexts": [
+        "all"
+      ],
+      "removes": "Separate edit screen + Apply",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "Avoid Apply buttons",
+          "source": "https://baymard.com/research-articles/collections/cart-and-checkout"
+        }
+      ],
+      "detect": "Detail -> 'Edit X' screen for a single value",
+      "do_not_use_when": [
+        "Edit changes a protected value (payee, contact details, permissions) – re-auth applies"
+      ]
+    },
+    {
+      "id": "smart_defaults",
+      "family": "decision",
+      "contexts": [
+        "all"
+      ],
+      "removes": "Decisions",
+      "evidence": [
+        {
+          "grade": "H",
+          "claim": "Hick's law heuristic",
+          "source": "https://lawsofux.com/hicks-law/"
+        }
+      ],
+      "detect": ">=5 equal-weight options with no recommended default; select with one option",
+      "do_not_use_when": [
+        "Never preselect consent, paid add-ons, opt-ins, donations, or 'Yes' on destructive confirms"
+      ]
+    },
+    {
+      "id": "fetch_dont_ask",
+      "family": "protected_cost",
+      "contexts": [
+        "marketplace_onboarding",
+        "regulated_money",
+        "enterprise_ops_console"
+      ],
+      "removes": "Typing data already held or fetchable",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Razorpay CKYC activation without Video KYC",
+          "source": "https://razorpay.com/docs/payments/set-up.md"
+        },
+        {
+          "grade": "V",
+          "claim": "Stripe networked onboarding reuses business info",
+          "source": "https://docs.stripe.com/connect/onboarding"
+        }
+      ],
+      "detect": "Input for data the profile marks already_held or fetchable",
+      "do_not_use_when": [
+        "Fetched data is presented without a review step where errors cost money"
+      ]
+    },
+    {
+      "id": "risk_tiered_checks",
+      "family": "protected_cost",
+      "contexts": [
+        "marketplace_onboarding",
+        "regulated_money"
+      ],
+      "removes": "Heavy checks for low-risk entities",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Airbnb asks for ID photo only when lighter checks fail",
+          "source": "https://www.airbnb.com/help/article/336/"
+        }
+      ],
+      "detect": "All entities face the heaviest check regardless of entity_risk_tier",
+      "do_not_use_when": [
+        "Regulation mandates the check for every entity"
+      ]
+    },
+    {
+      "id": "start_with_caps",
+      "family": "protected_cost",
+      "contexts": [
+        "marketplace_onboarding"
+      ],
+      "removes": "Waiting for checks before first use",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Razorpay partner Instant Activation: collect up to ₹15,000 before KYC; settle after",
+          "source": "https://razorpay.com/docs/partners/aggregators/onboarding-api/instant-activation"
+        }
+      ],
+      "detect": "Full KYC/KYB gate before any product use",
+      "do_not_use_when": [
+        "Check would move past the value-release point (payout, settlement, publication)"
+      ]
+    },
+    {
+      "id": "typing_to_review",
+      "family": "protected_cost",
+      "contexts": [
+        "marketplace_onboarding",
+        "all"
+      ],
+      "removes": "Manual entry (becomes review)",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "eBay photo-to-listing; nothing goes live without seller approval",
+          "source": "https://chainstoreage.com/ebay-expands-magical-listing-ai-capabilities-photo-listings"
+        }
+      ],
+      "cost_note": "Score a review step cheaper than entry, not free – sellers said fixing AI text took as long as writing it.",
+      "detect": "Long manual entry where a photo/document/source can prefill",
+      "do_not_use_when": [
+        "Proposal drops the approval-before-publish step"
+      ]
+    },
+    {
+      "id": "timeout_default",
+      "family": "protected_cost",
+      "contexts": [
+        "marketplace_onboarding"
+      ],
+      "removes": "Indefinite wait on an inactive party",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Vinted auto-completes after 2 days (14 for Pro)",
+          "source": "https://www.vinted.co.uk/help/1268"
+        }
+      ],
+      "detect": "Protected step waits on another actor with no timeout",
+      "do_not_use_when": [
+        "Timeout would release value without the protected check passing"
+      ]
+    },
+    {
+      "id": "defer_invites",
+      "family": "flow",
+      "contexts": [
+        "saas_plg_onboarding"
+      ],
+      "removes": "Required invites before value",
+      "evidence": [
+        {
+          "grade": "H",
+          "claim": "Setup and invites belong after the activation event unless value is multi-player (PLG practice)",
+          "source": "https://www.lennysnewsletter.com/p/activation"
+        }
+      ],
+      "detect": "Invite step (esp. required count) before time_to_value_event",
+      "do_not_use_when": [
+        "The product has no value without teammates (then make it optional with a 'skip for now')"
+      ]
+    },
+    {
+      "id": "defer_profiling_questions",
+      "family": "flow",
+      "contexts": [
+        "saas_plg_onboarding",
+        "consumer_checkout"
+      ],
+      "removes": "Survey/profiling questions before value",
+      "evidence": [
+        {
+          "grade": "H",
+          "claim": "Questions that do not change the first experience are excise before activation",
+          "source": "research report"
+        }
+      ],
+      "detect": "'How did you hear', role, team size, industry questions before time_to_value_event",
+      "do_not_use_when": [
+        "The answer personalises the first screen the user sees (keep only that question)"
+      ]
+    },
+    {
+      "id": "defer_email_verification",
+      "family": "flow",
+      "contexts": [
+        "saas_plg_onboarding",
+        "consumer_checkout"
+      ],
+      "removes": "Inbox round-trip before value",
+      "evidence": [
+        {
+          "grade": "H",
+          "claim": "Verification can happen in the background before anything is sent or shared",
+          "source": "research report"
+        }
+      ],
+      "detect": "Verify-email step before time_to_value_event",
+      "do_not_use_when": [
+        "Regulated identity",
+        "The email becomes the only recovery channel immediately"
+      ]
+    },
+    {
+      "id": "navigation_excise",
+      "family": "flow",
+      "contexts": [
+        "all"
+      ],
+      "removes": "Pages that only lead to other pages",
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "Navigational excise is the most common excise; flatten hierarchies (Cooper, About Face)",
+          "source": "About Face"
+        },
+        {
+          "grade": "I",
+          "claim": "More than 2 disclosure levels loses users",
+          "source": "https://www.nngroup.com/articles/progressive-disclosure/"
+        }
+      ],
+      "detect": ">=4 consecutive navigation-only screens (no inputs) on the path",
+      "do_not_use_when": [
+        "Each level is a genuine decision the user must make (then keep but add breadcrumbs and drill-in-place)"
+      ]
+    }
+  ],
+  "expert_patterns": [
+    {
+      "id": "fast_path_beside_guided",
+      "verdict": "ACCELERATE",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "NN/g heuristic #7: accelerators unseen by novices",
+          "source": "https://www.nngroup.com/articles/flexibility-efficiency-heuristic/"
+        },
+        {
+          "grade": "I",
+          "claim": "Shortcuts overtook menus after ~200 responses",
+          "source": "lab study, see research report"
+        }
+      ],
+      "detect": "Same action repeated per session/shift; queue-shaped home",
+      "do_not_use_when": [
+        "Would remove the guided path",
+        "Task is rare (quarterly settings)"
+      ]
+    },
+    {
+      "id": "bulk_actions",
+      "verdict": "ACCELERATE",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "D",
+          "claim": "Fiori partial-processing reports; Polaris select-all scope",
+          "source": "https://experience.sap.com/fiori-design-web/v1-118/processing-multiple-items"
+        }
+      ],
+      "must_include": [
+        "Selection scope (page / loaded / whole query)",
+        "Partial-failure report",
+        "Undo or review"
+      ],
+      "detect": "Per-row action repeated across a list",
+      "do_not_use_when": [
+        "Payroll/financial/access-impacting change without prepare -> review -> submit"
+      ]
+    },
+    {
+      "id": "mass_edit",
+      "verdict": "REDUCIBLE",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "D",
+          "claim": "Fiori Mass Edit '< Keep Existing Values >'",
+          "source": "https://www.sap.com/design-system/fiori-design-web/v1-154/foundations/best-practices/global-patterns/object-handling/mass-editing"
+        }
+      ],
+      "detect": "Same field edited record by record",
+      "do_not_use_when": [
+        "Objects share no editable properties",
+        ">~8 editable fields (Fiori convention)"
+      ]
+    },
+    {
+      "id": "deep_linked_notifications",
+      "verdict": "SLUDGE_FIX",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "D",
+          "claim": "Fiori Approve/Reject in notification; SAP KBA on links landing on home",
+          "source": "https://userapps.support.sap.com/sap/support/knowledge/en/2237695"
+        }
+      ],
+      "detect": "Notification -> home -> search -> item path",
+      "do_not_use_when": [
+        "High-severity action needing full record or re-auth (link deep, but don't act in place)"
+      ]
+    },
+    {
+      "id": "act_where_you_see",
+      "verdict": "REDUCIBLE",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "I",
+          "claim": "Few: one screen, summaries or exceptions",
+          "source": "https://blogs.ischool.berkeley.edu/i247s13/files/2013/02/WhyMostDashboardsFail.pdf"
+        }
+      ],
+      "detect": "Dashboard -> separate module to act; monitoring spread over several reports",
+      "do_not_use_when": [
+        "Analytical display that needs pivoting",
+        "Would replace comparison tables with cards"
+      ]
+    },
+    {
+      "id": "consolidated_console",
+      "verdict": "REDUCIBLE",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Salesforce: 14 fewer clicks per case",
+          "source": "https://trailhead.salesforce.com/content/learn/modules/salesforce-customer-service-strategies/increase-service-agent-productivity"
+        }
+      ],
+      "detect": "Agent switches tabs/apps per case",
+      "do_not_use_when": []
+    },
+    {
+      "id": "swivel_chair_removal",
+      "verdict": "SLUDGE_FIX",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "H",
+          "claim": "Re-keying between systems is common manual integration",
+          "source": "https://boomi.com/blog/demystifying-integration-basics-ftp"
+        }
+      ],
+      "detect": "Same value typed in two systems/frames; copy-paste steps",
+      "do_not_use_when": [
+        "Human review is needed on high-impact transfers"
+      ]
+    },
+    {
+      "id": "scim_sso",
+      "verdict": "REDUCIBLE",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "SCIM eliminates manual account creation/removal",
+          "source": "https://www.okta.com/blog/identity-security/what-is-scim/"
+        }
+      ],
+      "detect": "Admin creates/removes users one by one",
+      "do_not_use_when": [
+        "Would drop deprovisioning audit trail or access reviews"
+      ]
+    },
+    {
+      "id": "csv_import_templates",
+      "verdict": "REDUCIBLE",
+      "contexts": [
+        "enterprise_ops_console",
+        "marketplace_onboarding"
+      ],
+      "evidence": [
+        {
+          "grade": "H",
+          "claim": "Inference from Fiori partial processing",
+          "source": "research report"
+        }
+      ],
+      "must_include": [
+        "Preview",
+        "Column mapping",
+        "Validation",
+        "Error rows"
+      ],
+      "detect": "One-by-one setup of many records",
+      "do_not_use_when": []
+    },
+    {
+      "id": "saved_views",
+      "verdict": "REDUCIBLE",
+      "contexts": [
+        "enterprise_ops_console"
+      ],
+      "evidence": [
+        {
+          "grade": "H",
+          "claim": "No metric found",
+          "source": "research report"
+        }
+      ],
+      "detect": "Filters re-entered on each visit",
+      "do_not_use_when": []
+    }
+  ],
+  "verify_only": [
+    {
+      "id": "merge_one_question_pages",
+      "verdict": "VERIFY",
+      "evidence": [
+        {
+          "grade": "D",
+          "claim": "GOV.UK one thing per page; merges need research",
+          "source": "https://www.gov.uk/service-manual/design/form-structure"
+        },
+        {
+          "grade": "I",
+          "claim": "Wizards suit novices/infrequent tasks",
+          "source": "https://www.nngroup.com/articles/wizards/"
+        }
+      ],
+      "detect": "Consecutive frames each with one input and a Next button",
+      "suggest_only_when": "frequency == daily AND expertise in [expert, admin] AND data_density == dense"
+    },
+    {
+      "id": "card_at_signup",
+      "verdict": "VERIFY",
+      "evidence": [
+        {
+          "grade": "V",
+          "claim": "Card-required trials convert ~5x better to paid (ChartMogul)",
+          "source": "https://chartmogul.com/reports/saas-conversion-report/"
+        },
+        {
+          "grade": "I",
+          "claim": "Card required cuts sign-up 5–10% -> 0.5–2% (Lean Analytics)",
+          "source": "https://www.oreilly.com/library/view/lean-analytics/9781449335687/ch23.html"
+        }
+      ],
+      "detect": "Payment details before trial start",
+      "note": "Strategic trade-off: present both sides, never auto-delete."
+    }
+  ]
+}

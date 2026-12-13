@@ -1,0 +1,242 @@
+{
+  "$comment": "Condensed business-model map. Rows for B2B2B and C2B are synthesis with little direct evidence.",
+  "version": "0.1.0",
+  "models": {
+    "B2C": {
+      "actors": [
+        "consumer"
+      ],
+      "journeys": [
+        "sign-up",
+        "browse",
+        "checkout",
+        "subscribe",
+        "cancel"
+      ],
+      "bloat": [
+        "forced accounts",
+        "re-entry",
+        "upsell interstitials",
+        "retention sludge",
+        "pre-ticked add-ons"
+      ],
+      "protected": [
+        "granular_consent",
+        "strong_auth",
+        "recurring_charge_consent",
+        "cancel_parity"
+      ]
+    },
+    "D2C": {
+      "same_as": "B2C"
+    },
+    "C2C": {
+      "actors": [
+        "buyer",
+        "seller",
+        "platform"
+      ],
+      "journeys": [
+        "list",
+        "chat",
+        "pay",
+        "ship",
+        "confirm",
+        "review"
+      ],
+      "bloat": [
+        "manual listing fields",
+        "off-platform payment"
+      ],
+      "protected": [
+        "tiered ID verification",
+        "escrow",
+        "confirmation window with timeout",
+        "dispute entry"
+      ]
+    },
+    "marketplace": {
+      "actors": [
+        "supply",
+        "demand",
+        "platform"
+      ],
+      "journeys": [
+        "supply onboarding",
+        "demand onboarding",
+        "transaction",
+        "payout"
+      ],
+      "bloat": [
+        "all supply-side KYC/tax up front"
+      ],
+      "protected": [
+        "kyc_value_release",
+        "tax ID",
+        "sanctions before payout"
+      ]
+    },
+    "B2B2C_embedded": {
+      "actors": [
+        "platform",
+        "merchant",
+        "end_customer"
+      ],
+      "journeys": [
+        "merchant KYB",
+        "go-live",
+        "end-customer checkout",
+        "settlement"
+      ],
+      "bloat": [
+        "re-collecting data the platform holds",
+        "duplicate KYC"
+      ],
+      "protected": [
+        "kyc_value_release",
+        "payout hold until verified",
+        "volume caps"
+      ]
+    },
+    "platform_ecosystem": {
+      "actors": [
+        "merchant",
+        "app_developer",
+        "platform"
+      ],
+      "journeys": [
+        "app install",
+        "permissions",
+        "billing"
+      ],
+      "bloat": [
+        "domain typing",
+        "double login"
+      ],
+      "protected": [
+        "scope and permission consent"
+      ]
+    },
+    "SaaS_PLG": {
+      "actors": [
+        "user",
+        "admin"
+      ],
+      "journeys": [
+        "sign-up",
+        "activation event",
+        "invite",
+        "upgrade"
+      ],
+      "bloat": [
+        "setup before value"
+      ],
+      "protected": [
+        "billing consent",
+        "trial-end notice"
+      ],
+      "verify": [
+        "card_at_signup"
+      ]
+    },
+    "SaaS_sales_led": {
+      "actors": [
+        "champion",
+        "security",
+        "procurement",
+        "admin",
+        "users"
+      ],
+      "journeys": [
+        "demo",
+        "security review",
+        "procurement",
+        "SSO/SCIM",
+        "rollout"
+      ],
+      "bloat": [
+        "questionnaires",
+        "manual provisioning"
+      ],
+      "protected": [
+        "security review",
+        "admin approval",
+        "audit_trail",
+        "RBAC"
+      ]
+    },
+    "B2B": {
+      "actors": [
+        "maker",
+        "checker",
+        "admin",
+        "ops"
+      ],
+      "journeys": [
+        "repeated expert tasks across roles"
+      ],
+      "bloat": [
+        "modals on frequent reversible actions",
+        "swivel chair",
+        "home-page notifications"
+      ],
+      "protected": [
+        "segregation_of_duties",
+        "approvals over thresholds",
+        "audit_trail",
+        "reauth_privileged"
+      ]
+    },
+    "B2B2B": {
+      "same_as": "B2B",
+      "note": "synthesis"
+    },
+    "C2B": {
+      "actors": [
+        "creator_freelancer",
+        "business_buyer"
+      ],
+      "journeys": [
+        "profile",
+        "proposal",
+        "invoice",
+        "get paid"
+      ],
+      "bloat": [
+        "repeated vendor onboarding (tax forms, POs)"
+      ],
+      "protected": [
+        "tax/KYC for payouts"
+      ],
+      "note": "synthesis"
+    }
+  },
+  "touchpoints": [
+    "customer apps",
+    "websites",
+    "mobile apps",
+    "onboarding",
+    "enterprise dashboards",
+    "admin panels",
+    "internal tools",
+    "partner portals",
+    "merchant platforms",
+    "employee interfaces",
+    "support consoles"
+  ],
+  "touchpoint_default_preset": {
+    "customer apps": "consumer_checkout",
+    "websites": "consumer_checkout",
+    "mobile apps": "consumer_checkout",
+    "onboarding": "saas_plg_onboarding",
+    "enterprise dashboards": "enterprise_ops_console",
+    "admin panels": "enterprise_ops_console",
+    "internal tools": "enterprise_ops_console",
+    "partner portals": "enterprise_ops_console",
+    "merchant platforms": "marketplace_onboarding",
+    "employee interfaces": "enterprise_ops_console",
+    "support consoles": "enterprise_ops_console",
+    "partner onboarding": "marketplace_onboarding",
+    "in-vehicle screens": "in_vehicle"
+  }
+}
