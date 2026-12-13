@@ -1,0 +1,24 @@
+# One-time helper: unpacks UX_Steps.zip into the repo root, then gets deleted.
+name: unpack
+on:
+  push:
+    paths: ['.github/workflows/unpack.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit
+        run: |
+          test -f UX_Steps.zip || { echo "no zip"; exit 0; }
+          unzip -q -o UX_Steps.zip -d /tmp/x
+          rm -rf /tmp/x/UX_Steps/.github
+          cp -a /tmp/x/UX_Steps/. .
+          git rm -q UX_Steps.zip
+          git config user.name "Sthitapragna-009"
+          git config user.email "311770219+Sthitapragna-009@users.noreply.github.com"
+          git add -A
+          git commit -m "UX Steps v0.1.0: context-aware step reduction skill"
+          git push
